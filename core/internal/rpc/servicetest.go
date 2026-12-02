@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/probe"
-	"ThroneCore/internal/servicecheck"
+	"ThronicCore/gen"
+	"ThronicCore/internal/probe"
+	"ThronicCore/internal/servicecheck"
 )
 
 func (s *server) ServiceTest(ctx context.Context, in *gen.ServiceTestRequest) (*gen.ServiceTestResponse, error) {

@@ -42,7 +42,7 @@ namespace Engine::ProfileService {
         // Empty when the API may edit it. StripForeignState changes what it runs on, so it runs on a round-tripped clone.
         QString profileServiceForeignReason(const std::shared_ptr<Configs::Profile> &profile) {
             if (Configs::Protocols::Is(profile->type, Configs::Protocols::RunsProgram)) {
-                return QStringLiteral("Extra Core profiles run programs, so only Throne's window can edit them");
+                return QStringLiteral("Extra Core profiles run programs, so only Thronic's window can edit them");
             }
             const auto clone = Configs::ProfilesRepo::NewProfile(profile->type);
             clone->outbound->ParseFromJson(profile->outbound->ExportToJson());
@@ -50,8 +50,8 @@ namespace Engine::ProfileService {
             clone->outbound->StripForeignState(issues);
             if (issues.isEmpty()) return {};
             const QString field = issues.first().field;
-            if (field.isEmpty()) return QStringLiteral("It sets something only Throne's window can set");
-            return QStringLiteral("It sets %1, which only Throne's window can set").arg(field);
+            if (field.isEmpty()) return QStringLiteral("It sets something only Thronic's window can set");
+            return QStringLiteral("It sets %1, which only Thronic's window can set").arg(field);
         }
 
         // The hop rules EditChain enforces; the build checks how the hops combine.
@@ -79,7 +79,7 @@ namespace Engine::ProfileService {
             if (!IsBeingEdited(EditTarget::Profile)) return std::nullopt;
             for (const int id : profileIds) {
                 if (!IsBeingEdited(EditTarget::Profile, id)) continue;
-                return ServiceError{409, QStringLiteral("editing"), QStringLiteral("Profile %1 is open in an editor in Throne's window").arg(id)};
+                return ServiceError{409, QStringLiteral("editing"), QStringLiteral("Profile %1 is open in an editor in Thronic's window").arg(id)};
             }
             return std::nullopt;
         }
@@ -326,7 +326,7 @@ namespace Engine::ProfileService {
         }
         if (IsBeingEdited(EditTarget::Profile, profileId)) {
             return ServiceError{409, QStringLiteral("editing"),
-                                QStringLiteral("Profile %1 is open in an editor in Throne's window; close it and try again").arg(profileId)};
+                                QStringLiteral("Profile %1 is open in an editor in Thronic's window; close it and try again").arg(profileId)};
         }
         return std::nullopt;
     }
@@ -344,7 +344,7 @@ namespace Engine::ProfileService {
         const auto parsedProfile = Configs::ProfilesRepo::NewProfile(type);
         const auto outbound = parsedProfile->outbound;
         if (outbound == nullptr || outbound->invalid) {
-            return ServiceError{500, QStringLiteral("internal"), QStringLiteral("Throne cannot parse %1 profiles").arg(type)};
+            return ServiceError{500, QStringLiteral("internal"), QStringLiteral("Thronic cannot parse %1 profiles").arg(type)};
         }
         Validation::Issues issues;
         bool parsed = false;
@@ -370,10 +370,10 @@ namespace Engine::ProfileService {
         if (!foreign.isEmpty()) {
             QStringList fields;
             for (const auto &issue : std::as_const(foreign)) {
-                const auto line = QStringLiteral("%1: only Throne's window can set it").arg(issue.field.isEmpty() ? type : issue.field);
+                const auto line = QStringLiteral("%1: only Thronic's window can set it").arg(issue.field.isEmpty() ? type : issue.field);
                 if (!fields.contains(line)) fields << line;
             }
-            return profileServiceInvalid(QStringLiteral("The profile sets what only Throne's window can set"), fields);
+            return profileServiceInvalid(QStringLiteral("The profile sets what only Thronic's window can set"), fields);
         }
 
         Validation::Issues model;

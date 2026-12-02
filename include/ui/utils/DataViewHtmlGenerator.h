@@ -69,9 +69,9 @@ public:
         QString toolTip;
     };
 
-    static constexpr auto RestartActionUrl = "throne-action:restart-proxy";
-    static constexpr auto DismissRestartActionUrl = "throne-action:dismiss-restart";
-    static constexpr auto StopTestsActionUrl = "throne-action:stop-tests";
+    static constexpr auto RestartActionUrl = "thronic-action:restart-proxy";
+    static constexpr auto DismissRestartActionUrl = "thronic-action:dismiss-restart";
+    static constexpr auto StopTestsActionUrl = "thronic-action:stop-tests";
 
     void setDownloadReport(const DownloadProgressReport &report, bool show);
 

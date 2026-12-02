@@ -55,8 +55,8 @@ namespace Configs {
     // Turns on useSystemCA in every TLS block of an Xray outbound, the XHTTP download leg included, unless the block sets it itself.
     void UseXraySystemCA(QJsonObject& outbound);
 
-    // The inbound Throne feeds an Xray full config through, in place of the config's own listeners.
-    inline constexpr auto XrayFullConfigBridgeTag = "throne-bridge";
+    // The inbound Thronic feeds an Xray full config through, in place of the config's own listeners.
+    inline constexpr auto XrayFullConfigBridgeTag = "thronic-bridge";
 
     // Adds the bridge tag to every routing rule bound to a client listener inbound of config, so bridged traffic takes those rules too.
     void RouteXrayListenerRulesViaBridge(QJsonObject& config);
@@ -122,7 +122,7 @@ namespace Configs {
     // dns-direct answers every outbound server domain, so its "disable IPv6" caps this.
     QString getDirectDomainStrategy();
 
-    // Passed to the core as LoadConfigReq.xray_outbound_dns_strategy (ThroneWiring), not baked into the config.
+    // Passed to the core as LoadConfigReq.xray_outbound_dns_strategy (ThronicWiring), not baked into the config.
     QString getXrayOutboundDomainStrategy();
 
     class xrayTLS : public baseConfig {
@@ -341,7 +341,7 @@ namespace Configs {
         std::shared_ptr<xrayGRPC> grpc = std::make_shared<xrayGRPC>();
         std::shared_ptr<xrayXDrive> xdrive = std::make_shared<xrayXDrive>();
         std::shared_ptr<xrayKCP> kcp = std::make_shared<xrayKCP>();
-        // XDNS only; stored under Throne-only keys that Build() removes.
+        // XDNS only; stored under Thronic-only keys that Build() removes.
         ResolverSource xdnsResolvers;
 
         bool ParseFromLink(const QString& link) override;

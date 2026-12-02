@@ -1,4 +1,4 @@
-module ThroneCore
+module ThronicCore
 
 go 1.27
 

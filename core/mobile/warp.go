@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"ThroneCore/internal/resolve"
-	"ThroneCore/internal/warp"
+	"ThronicCore/internal/resolve"
+	"ThronicCore/internal/warp"
 
 	E "github.com/sagernet/sing/common/exceptions"
 )

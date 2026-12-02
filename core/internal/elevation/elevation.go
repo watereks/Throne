@@ -1,12 +1,12 @@
 // Package elevation runs the Windows core and guard elevated through the per-user scheduled task a one-time UAC grant
-// registers: the unelevated ThroneCore Throne starts becomes a stub that hands its stdio, IPC pipe and a job object to
+// registers: the unelevated ThronicCore Thronic starts becomes a stub that hands its stdio, IPC pipe and a job object to
 // an elevated copy of itself, then mirrors its exit code.
 package elevation
 
 import "net"
 
-// EnvTask is the task path Throne sets when the core should start elevated.
-const EnvTask = "THRONE_ELEVATION_TASK"
+// EnvTask is the task path Thronic sets when the core should start elevated.
+const EnvTask = "THRONIC_ELEVATION_TASK"
 
 type Mode string
 
@@ -20,8 +20,8 @@ type Attached struct {
 	Mode    Mode
 	GuiPID  int
 	StubPID int
-	// Core is the install's ThroneCore.exe the grant was made for, which the stub runs from.
+	// Core is the install's ThronicCore.exe the grant was made for, which the stub runs from.
 	Core string
-	// Conn is Throne's IPC pipe; core mode only.
+	// Conn is Thronic's IPC pipe; core mode only.
 	Conn net.Conn
 }

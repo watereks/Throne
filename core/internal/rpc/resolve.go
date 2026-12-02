@@ -3,8 +3,8 @@ package rpc
 import (
 	"context"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/resolve"
+	"ThronicCore/gen"
+	"ThronicCore/internal/resolve"
 )
 
 func (s *server) ResolveDomains(ctx context.Context, in *gen.ResolveDomainsRequest) (*gen.ResolveDomainsResponse, error) {

@@ -16,13 +16,13 @@
 #include "include/global/Configs.hpp"
 
 DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
-    setWindowTitle(tr("About Throne"));
+    setWindowTitle(tr("About Thronic"));
 
     auto *icon = new QLabel(this);
-    icon->setPixmap(QIcon(QStringLiteral(":/Throne/Throne.png")).pixmap(64));
+    icon->setPixmap(QIcon(QStringLiteral(":/Thronic/Thronic.png")).pixmap(64));
     icon->setAlignment(Qt::AlignTop);
 
-    auto *title = new QLabel(QStringLiteral("Throne"), this);
+    auto *title = new QLabel(QStringLiteral("Thronic"), this);
     auto titleFont = title->font();
     titleFont.setBold(true);
     if (titleFont.pointSizeF() > 0) {
@@ -74,7 +74,7 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     connect(telegram, &QPushButton::clicked, this, [] {
         QDesktopServices::openUrl(QUrl(QStringLiteral("https://t.me/ThroneProj")));
     });
-    auto *support = new QPushButton(tr("Support Throne"), this);
+    auto *support = new QPushButton(tr("Support Thronic"), this);
     support->setAutoDefault(false);
     connect(support, &QPushButton::clicked, this, [] {
         QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/throneproj/Throne/blob/dev/.github/donate/Donate.md")));

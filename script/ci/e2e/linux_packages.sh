@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # L1 of the headless e2e suite: the bundled amd64 .deb on the runner VM, run by the system unit it installs
-# (dist/linux/throne.service). Covers apt install, Type=notify READY and STATUS, the watchdog, exit 75 restarts by
+# (dist/linux/thronic.service). Covers apt install, Type=notify READY and STATUS, the watchdog, exit 75 restarts by
 # systemd (thronectl restart, SIGHUP) that resume the running profile, a clean stop, and apt-get remove / purge; and
-# the packaged thronectl under throne-web.service (sign-in, Throne's status through it, the documented passwd recipe).
-# Env: DEB (Throne-<tag>-debian-amd64.deb), THRONECTL, FIXTURES, E2E_TMP. Needs root and a running systemd, and
+# the packaged thronectl under thronic-web.service (sign-in, Thronic's status through it, the documented passwd recipe).
+# Env: DEB (Thronic-<tag>-debian-amd64.deb), THRONECTL, FIXTURES, E2E_TMP. Needs root and a running systemd, and
 # changes the host, so it is for a disposable runner VM only; started as another user it re-runs itself with sudo -E.
 set -euo pipefail
 
@@ -13,7 +13,7 @@ fi
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(cd "$SCRIPT_DIR/../../.." && pwd)
-: "${E2E_TMP:=${RUNNER_TEMP:-/tmp}/throne-e2e}"
+: "${E2E_TMP:=${RUNNER_TEMP:-/tmp}/thronic-e2e}"
 : "${FIXTURES:=$ROOT/script/ci/smoke_fixtures.py}"
 export E2E_TMP FIXTURES
 # shellcheck source=lib.sh
@@ -22,13 +22,13 @@ source "$SCRIPT_DIR/lib.sh"
 DEB=${DEB:?set DEB to the bundled amd64 .deb}
 THRONECTL=${THRONECTL:?set THRONECTL to a thronectl built for this runner}
 
-UNIT=throne.service
-WEB_UNIT=throne-web.service
+UNIT=thronic.service
+WEB_UNIT=thronic-web.service
 WEB_URL=http://127.0.0.1:9096
-WEB_STATE=/var/lib/throne-web
-THRONE=/opt/Throne/Throne
-DATA=/var/lib/throne
-FILE_LOG=$DATA/config/logs/throne.log
+WEB_STATE=/var/lib/thronic-web
+THRONIC=/opt/Thronic/Thronic
+DATA=/var/lib/thronic
+FILE_LOG=$DATA/config/logs/thronic.log
 API_ADDR=127.0.0.1:9095
 OUT=$E2E_TMP/linux-packages
 FIXTURE_HTTP_PORT=18181
@@ -100,7 +100,7 @@ pk_gone() { ! kill -0 "$1" 2>/dev/null; }
 
 pk_no_process() { ! pgrep -x "$1" >/dev/null; }
 
-pk_installed() { [ "$(dpkg-query -W -f='${Status}' throne 2>/dev/null || true)" = "install ok installed" ]; }
+pk_installed() { [ "$(dpkg-query -W -f='${Status}' thronic 2>/dev/null || true)" = "install ok installed" ]; }
 
 pk_connects() { grep -cE "$CONNECT_RE" "$FIXTURE_LOG" 2>/dev/null || true; }
 
@@ -114,7 +114,7 @@ pk_profile_running() {
 
 pk_health() {
     local out
-    out=$("$THRONE" --health --data-dir "$DATA") || fail "Throne --health --data-dir $DATA exited $?: $out"
+    out=$("$THRONIC" --health --data-dir "$DATA") || fail "Thronic --health --data-dir $DATA exited $?: $out"
     PK_HEALTH=$out
     echo "$out"
     pk_eq "--health ok" "$(pk_json ok <<<"$out")" true
@@ -130,7 +130,7 @@ pk_previous_exit() {
     pk_eq "--health previous_exit.reason ($3)" "$(pk_json previous_exit.reason <<<"$PK_HEALTH")" "$2"
 }
 
-# pk_proxy_check LABEL: a request through Throne's mixed inbound reaches the SOCKS5 fixture.
+# pk_proxy_check LABEL: a request through Thronic's mixed inbound reaches the SOCKS5 fixture.
 pk_proxy_check() {
     local out address port before code
     out=$("$THRONECTL" --json status) || fail "thronectl status failed ($1)"
@@ -145,21 +145,21 @@ pk_proxy_check() {
     esac
     before=$(pk_connects)
     code=$(curl -sS --max-time 20 -x "socks5h://$address:$port" -o /dev/null -w '%{http_code}' "$FIXTURE_URL") ||
-        fail "curl through Throne's mixed inbound $address:$port failed ($1)"
-    pk_eq "HTTP status through Throne ($1)" "$code" 204
+        fail "curl through Thronic's mixed inbound $address:$port failed ($1)"
+    pk_eq "HTTP status through Thronic ($1)" "$code" 204
     wait_until 5 "the SOCKS5 fixture logging the proxied CONNECT ($1)" pk_connects_above "$before"
 }
 
-# pk_session_clean LABEL: the session that just stopped ended cleanly on SIGTERM (throne.log holds one session).
+# pk_session_clean LABEL: the session that just stopped ended cleanly on SIGTERM (thronic.log holds one session).
 pk_session_clean() {
-    local copy="$OUT/throne-$1.log"
+    local copy="$OUT/thronic-$1.log"
     [ -f "$FILE_LOG" ] || fail "no $FILE_LOG after $1"
     cp "$FILE_LOG" "$copy"
     grep -qF 'EXIT 0: SIGTERM' "$copy" || fail "$FILE_LOG does not log 'EXIT 0: SIGTERM' after $1"
-    grep -qF '===== Throne session end (clean) =====' "$copy" || fail "$FILE_LOG has no clean session end after $1"
-    # KillMode=mixed SIGKILLs a leftover core anyway, so only Throne's own log shows that it reaped its core.
+    grep -qF '===== Thronic session end (clean) =====' "$copy" || fail "$FILE_LOG has no clean session end after $1"
+    # KillMode=mixed SIGKILLs a leftover core anyway, so only Thronic's own log shows that it reaped its core.
     grep -qE 'core process exited: code=-?[0-9]+ status=(normal|crash) \(during shutdown\)' "$copy" ||
-        fail "$FILE_LOG has no 'core process exited ... (during shutdown)' line after $1: Throne did not stop and reap its core"
+        fail "$FILE_LOG has no 'core process exited ... (during shutdown)' line after $1: Thronic did not stop and reap its core"
     [ ! -e "$DATA/config/logs/running.marker" ] || fail "running.marker was left behind after $1"
     assert_log_clean "$copy"
 }
@@ -185,7 +185,7 @@ pk_web_call() {
     printf '%s\n' "${out%$'\n'*}"
 }
 
-# pk_web_login PASSWORD JAR: sign in (cookie in JAR, CSRF token in WEB_CSRF) and read Throne's status through the web UI.
+# pk_web_login PASSWORD JAR: sign in (cookie in JAR, CSRF token in WEB_CSRF) and read Thronic's status through the web UI.
 pk_web_login() {
     local out
     out=$(pk_web_call "POST /auth/login" -c "$2" -H 'Content-Type: application/json' \
@@ -215,7 +215,7 @@ pk_hangup() {
     kill -HUP "$pid"
 }
 
-# pk_restart_cycle LABEL EXIT_LINE COMMAND...: COMMAND makes Throne exit 75, systemd starts it again (NRestarts + 1,
+# pk_restart_cycle LABEL EXIT_LINE COMMAND...: COMMAND makes Thronic exit 75, systemd starts it again (NRestarts + 1,
 # a new MainPID, READY=1), and the running profile resumes and proxies again.
 pk_restart_cycle() {
     local label=$1 exit_line=$2
@@ -247,9 +247,9 @@ e2e_on_exit() {
     [ -n "$PK_RUNNING" ] || return 0
     mkdir -p "$OUT"
     journalctl -u "$UNIT" --since "@$JOURNAL_SINCE" --no-pager -o short-monotonic >"$OUT/journal.txt" 2>&1
-    [ -f "$FILE_LOG" ] && cp "$FILE_LOG" "$OUT/throne-last.log"
+    [ -f "$FILE_LOG" ] && cp "$FILE_LOG" "$OUT/thronic-last.log"
     if ((rc != 0)); then
-        echo "::group::FAILED (status $rc): unit, journal, throne.log, fixtures"
+        echo "::group::FAILED (status $rc): unit, journal, thronic.log, fixtures"
         pk_show
         systemctl status "$UNIT" --no-pager -l
         cat "$OUT/journal.txt"
@@ -269,7 +269,7 @@ e2e_on_exit() {
         timeout 60 systemctl disable --now "$WEB_UNIT" >/dev/null 2>&1
         timeout 60 systemctl disable --now "$UNIT" >/dev/null 2>&1
     fi
-    pkill -KILL -x ThroneCore 2>/dev/null
+    pkill -KILL -x ThronicCore 2>/dev/null
     chown -R "${SUDO_UID:-0}:${SUDO_GID:-0}" "$OUT" 2>/dev/null
     chmod -R a+rX "$OUT" 2>/dev/null
     return 0
@@ -286,8 +286,8 @@ main() {
     deb=$(readlink -f "$DEB")
     rm -rf "$OUT"
     mkdir -p "$OUT"
-    if pk_installed || [ -e /usr/lib/systemd/system/throne.service ] || [ -e "$DATA" ]; then
-        fail "this host already has Throne installed or a $DATA; L1 needs a clean runner"
+    if pk_installed || [ -e /usr/lib/systemd/system/thronic.service ] || [ -e "$DATA" ]; then
+        fail "this host already has Thronic installed or a $DATA; L1 needs a clean runner"
     fi
     PK_RUNNING=1
 
@@ -295,42 +295,42 @@ main() {
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
     apt-get install -y --no-install-recommends "$deb"
-    pk_installed || fail "dpkg does not list throne as installed after apt-get install"
-    [ -x "$THRONE" ] || fail "no $THRONE after the install"
+    pk_installed || fail "dpkg does not list thronic as installed after apt-get install"
+    [ -x "$THRONIC" ] || fail "no $THRONIC after the install"
     # A sanity check only: this runner image has most libraries anyway; package-smoke checks Depends in a bare container.
-    out=$(ldd "$THRONE" /opt/Throne/ThroneCore 2>&1) || true
+    out=$(ldd "$THRONIC" /opt/Thronic/ThronicCore 2>&1) || true
     if grep -F 'not found' <<<"$out"; then
-        fail "the installed Throne does not load on this runner (lines above)"
+        fail "the installed Thronic does not load on this runner (lines above)"
     fi
-    "$THRONE" --headless --version
-    cmp "$ROOT/dist/linux/throne.service" /usr/lib/systemd/system/throne.service ||
-        fail "the installed unit differs from dist/linux/throne.service"
-    [ -f /etc/throne/throne.env ] || fail "no /etc/throne/throne.env after the install"
-    dpkg-query -W -f='${Conffiles}\n' throne | grep -qF /etc/throne/throne.env ||
-        fail "/etc/throne/throne.env is not a conffile of the package"
+    "$THRONIC" --headless --version
+    cmp "$ROOT/dist/linux/thronic.service" /usr/lib/systemd/system/thronic.service ||
+        fail "the installed unit differs from dist/linux/thronic.service"
+    [ -f /etc/thronic/thronic.env ] || fail "no /etc/thronic/thronic.env after the install"
+    dpkg-query -W -f='${Conffiles}\n' thronic | grep -qF /etc/thronic/thronic.env ||
+        fail "/etc/thronic/thronic.env is not a conffile of the package"
     out=$(/usr/bin/thronectl version) || fail "/usr/bin/thronectl version failed"
     echo "$out"
     [[ $out == "thronectl "* ]] || fail "/usr/bin/thronectl version printed '$out'"
-    cmp "$ROOT/dist/linux/throne-web.service" "/usr/lib/systemd/system/$WEB_UNIT" ||
-        fail "the installed $WEB_UNIT differs from dist/linux/throne-web.service"
-    dpkg-query -W -f='${Conffiles}\n' throne | grep -qF /etc/throne/web.env ||
-        fail "/etc/throne/web.env is not a conffile of the package"
+    cmp "$ROOT/dist/linux/thronic-web.service" "/usr/lib/systemd/system/$WEB_UNIT" ||
+        fail "the installed $WEB_UNIT differs from dist/linux/thronic-web.service"
+    dpkg-query -W -f='${Conffiles}\n' thronic | grep -qF /etc/thronic/web.env ||
+        fail "/etc/thronic/web.env is not a conffile of the package"
 
     step "L1: the units are installed and disabled"
     pk_show
     pk_eq LoadState "$(pk_prop LoadState)" loaded
-    pk_eq FragmentPath "$(pk_prop FragmentPath)" /usr/lib/systemd/system/throne.service
+    pk_eq FragmentPath "$(pk_prop FragmentPath)" /usr/lib/systemd/system/thronic.service
     pk_eq UnitFileState "$(pk_prop UnitFileState)" disabled
     pk_eq ActiveState "$(pk_prop ActiveState)" inactive
-    pk_no_process Throne || fail "a Throne process runs although the package must not start the unit"
+    pk_no_process Thronic || fail "a Thronic process runs although the package must not start the unit"
     pk_eq "$WEB_UNIT LoadState" "$(pk_web_prop LoadState)" loaded
     pk_eq "$WEB_UNIT UnitFileState" "$(pk_web_prop UnitFileState)" disabled
     pk_eq "$WEB_UNIT ActiveState" "$(pk_web_prop ActiveState)" inactive
 
-    step "L1: systemctl enable --now throne (READY within 90 s)"
+    step "L1: systemctl enable --now thronic (READY within 90 s)"
     t0=$SECONDS
     timeout 150 systemctl enable --now "$UNIT" ||
-        fail "systemctl enable --now $UNIT failed: Throne exited, or sent no READY=1"
+        fail "systemctl enable --now $UNIT failed: Thronic exited, or sent no READY=1"
     elapsed=$((SECONDS - t0))
     pk_show
     pk_ready || fail "the unit is not active/running after systemctl enable --now returned"
@@ -339,7 +339,7 @@ main() {
     pk_eq UnitFileState "$(pk_prop UnitFileState)" enabled
     wait_until 15 "StatusText 'Idle'" pk_status_is Idle
     pk_eq NRestarts "$(pk_prop NRestarts)" 0
-    # The unit's StateDirectoryMode=0700 and UMask=0077 decide these; L2 and L3 check Throne's own create modes.
+    # The unit's StateDirectoryMode=0700 and UMask=0077 decide these; L2 and L3 check Thronic's own create modes.
     mode=$(stat -c '%a %U' "$DATA")
     pk_eq "$DATA mode and owner (the unit's StateDirectoryMode)" "$mode" "700 root"
     mode=$(stat -c '%a' "$DATA/config/api.key") || fail "no $DATA/config/api.key"
@@ -354,31 +354,31 @@ main() {
     first=$(pk_prop WatchdogTimestampMonotonic)
     wait_until 30 "a WATCHDOG=1 ping (WatchdogTimestampMonotonic leaving $first)" pk_watchdog_moved "$first"
 
-    step "L1: Throne --health as root"
+    step "L1: Thronic --health as root"
     pk_health
     pk_eq "--health previous_exit (the first boot on a fresh data dir)" "$(pk_json previous_exit <<<"$PK_HEALTH")" null
 
     step "L1: --print-connection and thronectl status"
-    connect_env "$THRONE" "$DATA"
-    pk_eq THRONE_ADDR "${THRONE_ADDR:-}" "$API_ADDR"
-    pk_eq THRONE_KEY_FILE "${THRONE_KEY_FILE:-}" "$DATA/config/api.key"
+    connect_env "$THRONIC" "$DATA"
+    pk_eq THRONIC_ADDR "${THRONIC_ADDR:-}" "$API_ADDR"
+    pk_eq THRONIC_KEY_FILE "${THRONIC_KEY_FILE:-}" "$DATA/config/api.key"
     out=$("$THRONECTL" --json status) || fail "thronectl status failed"
     echo "$out"
     pk_eq capabilities.headless "$(pk_json capabilities.headless <<<"$out")" true
     pk_eq state "$(pk_json state <<<"$out")" idle
     "$THRONECTL" status
 
-    step "L1: systemctl enable --now throne-web: sign in with the logged password, Throne's status through it"
+    step "L1: systemctl enable --now thronic-web: sign in with the logged password, Thronic's status through it"
     timeout 60 systemctl enable --now "$WEB_UNIT" || fail "systemctl enable --now $WEB_UNIT failed"
     wait_until 20 "the journal of $WEB_UNIT logging the created password" pk_web_password_logged
     wait_until 20 "the web UI answering on $WEB_URL" pk_web_up
-    pk_eq "$WEB_UNIT NRestarts (LoadCredential found Throne's key)" "$(pk_web_prop NRestarts)" 0
+    pk_eq "$WEB_UNIT NRestarts (LoadCredential found Thronic's key)" "$(pk_web_prop NRestarts)" 0
     [ -L "$WEB_STATE" ] || fail "$WEB_STATE is not systemd's DynamicUser symlink into /var/lib/private"
-    pk_eq "/var/lib/private/throne-web mode" "$(stat -c '%a' /var/lib/private/throne-web)" 700
+    pk_eq "/var/lib/private/thronic-web mode" "$(stat -c '%a' /var/lib/private/thronic-web)" 700
     jar=$OUT/web-cookies
     pk_web_login "$(pk_web_password)" "$jar"
 
-    step "L1: thronectl web passwd as root, as throne-web.env says"
+    step "L1: thronectl web passwd as root, as thronic-web.env says"
     password=e2e-web-$RANDOM-$RANDOM
     printf '%s\n' "$password" | /usr/bin/thronectl web passwd --state-dir "$WEB_STATE"
     pk_eq "password file owner" "$(stat -L -c '%u' "$WEB_STATE/password")" "$(stat -L -c '%u' "$WEB_STATE")"
@@ -412,7 +412,7 @@ main() {
     pk_journal_has 'Watchdog timeout' 1 && fail "systemd's watchdog fired (journal above)"
     pk_journal_has 'did not shut down cleanly' 1 && fail "a restart found an unclean previous session"
 
-    step "L1: systemctl stop: exit 0, Result=success, Throne reaped its core"
+    step "L1: systemctl stop: exit 0, Result=success, Thronic reaped its core"
     pid=$(pk_prop MainPID)
     timeout 90 systemctl stop "$UNIT" || fail "systemctl stop $UNIT failed"
     pk_show
@@ -420,9 +420,9 @@ main() {
     pk_eq Result "$(pk_prop Result)" success
     pk_eq "ExecMainCode (1 = exited)" "$(pk_prop ExecMainCode)" 1
     pk_eq ExecMainStatus "$(pk_prop ExecMainStatus)" 0
-    wait_until 10 "Throne (PID $pid) gone" pk_gone "$pid"
-    # Sanity only: the cgroup kill removes a leftover core too; pk_session_clean checks that Throne reaped it.
-    wait_until 10 "no ThroneCore process left" pk_no_process ThroneCore
+    wait_until 10 "Thronic (PID $pid) gone" pk_gone "$pid"
+    # Sanity only: the cgroup kill removes a leftover core too; pk_session_clean checks that Thronic reaped it.
+    wait_until 10 "no ThronicCore process left" pk_no_process ThronicCore
     pk_session_clean systemctl-stop
     pk_journal >"$OUT/journal-messages.txt"
     assert_log_clean "$OUT/journal-messages.txt"
@@ -435,15 +435,15 @@ main() {
     pk_previous_exit 0 SIGTERM "the boot after systemctl stop"
     pk_eq "$WEB_UNIT ActiveState before the remove" "$(pk_web_prop ActiveState)" active
     pid=$(pk_prop MainPID)
-    apt-get remove -y throne
-    wait_until 10 "Throne (PID $pid) gone after apt-get remove" pk_gone "$pid"
-    pk_no_process Throne || fail "a Throne process survived apt-get remove"
-    wait_until 10 "no ThroneCore process left after apt-get remove" pk_no_process ThroneCore
+    apt-get remove -y thronic
+    wait_until 10 "Thronic (PID $pid) gone after apt-get remove" pk_gone "$pid"
+    pk_no_process Thronic || fail "a Thronic process survived apt-get remove"
+    wait_until 10 "no ThronicCore process left after apt-get remove" pk_no_process ThronicCore
     [ "$(systemctl is-active "$UNIT" 2>/dev/null || true)" != active ] || fail "the unit is still active after apt-get remove"
-    [ ! -e /etc/systemd/system/multi-user.target.wants/throne.service ] &&
-        [ ! -L /etc/systemd/system/multi-user.target.wants/throne.service ] ||
-        fail "apt-get remove left the unit enabled (multi-user.target.wants/throne.service)"
-    [ ! -e /usr/lib/systemd/system/throne.service ] || fail "apt-get remove left the unit file"
+    [ ! -e /etc/systemd/system/multi-user.target.wants/thronic.service ] &&
+        [ ! -L /etc/systemd/system/multi-user.target.wants/thronic.service ] ||
+        fail "apt-get remove left the unit enabled (multi-user.target.wants/thronic.service)"
+    [ ! -e /usr/lib/systemd/system/thronic.service ] || fail "apt-get remove left the unit file"
     [ "$(systemctl is-active "$WEB_UNIT" 2>/dev/null || true)" != active ] || fail "$WEB_UNIT is still active after apt-get remove"
     wait_until 10 "no thronectl process left after apt-get remove" pk_no_process thronectl
     [ ! -e "/etc/systemd/system/multi-user.target.wants/$WEB_UNIT" ] &&
@@ -451,24 +451,24 @@ main() {
         fail "apt-get remove left $WEB_UNIT enabled (multi-user.target.wants/$WEB_UNIT)"
     [ ! -e "/usr/lib/systemd/system/$WEB_UNIT" ] || fail "apt-get remove left the $WEB_UNIT file"
     [ ! -e /usr/bin/thronectl ] && [ ! -L /usr/bin/thronectl ] || fail "apt-get remove left /usr/bin/thronectl"
-    [ -f /etc/throne/web.env ] || fail "apt-get remove deleted the conffile /etc/throne/web.env; only purge may"
-    [ ! -e "$THRONE" ] || fail "apt-get remove left $THRONE"
-    pk_eq "package state after remove" "$(dpkg-query -W -f='${Status}' throne 2>/dev/null || true)" "deinstall ok config-files"
-    [ -f /etc/throne/throne.env ] || fail "apt-get remove deleted the conffile /etc/throne/throne.env; only purge may"
+    [ -f /etc/thronic/web.env ] || fail "apt-get remove deleted the conffile /etc/thronic/web.env; only purge may"
+    [ ! -e "$THRONIC" ] || fail "apt-get remove left $THRONIC"
+    pk_eq "package state after remove" "$(dpkg-query -W -f='${Status}' thronic 2>/dev/null || true)" "deinstall ok config-files"
+    [ -f /etc/thronic/thronic.env ] || fail "apt-get remove deleted the conffile /etc/thronic/thronic.env; only purge may"
     [ -d "$DATA" ] || fail "apt-get remove deleted $DATA, which the headless docs say stays"
     pk_session_clean apt-get-remove
 
-    step "L1: apt-get purge leaves no /etc/throne"
-    apt-get purge -y throne
-    if [ -e /etc/throne ]; then
-        ls -la /etc/throne
-        fail "apt-get purge left /etc/throne"
+    step "L1: apt-get purge leaves no /etc/thronic"
+    apt-get purge -y thronic
+    if [ -e /etc/thronic ]; then
+        ls -la /etc/thronic
+        fail "apt-get purge left /etc/thronic"
     fi
-    case "$(dpkg-query -W -f='${Status}' throne 2>/dev/null || true)" in
+    case "$(dpkg-query -W -f='${Status}' thronic 2>/dev/null || true)" in
         "" | *not-installed) ;;
-        *) fail "dpkg still knows throne after purge: $(dpkg-query -W -f='${Status}' throne)" ;;
+        *) fail "dpkg still knows thronic after purge: $(dpkg-query -W -f='${Status}' thronic)" ;;
     esac
-    [ ! -e /usr/share/applications/Throne.desktop ] || fail "apt-get purge left /usr/share/applications/Throne.desktop (postrm removes it)"
+    [ ! -e /usr/share/applications/Thronic.desktop ] || fail "apt-get purge left /usr/share/applications/Thronic.desktop (postrm removes it)"
     echo "L1 passed"
 }
 

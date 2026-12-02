@@ -246,16 +246,16 @@ namespace Engine::Preflight {
             if (::kill(static_cast<pid_t>(pid), 0) != 0 && errno != EPERM) return false;
             // kill() already proved it alive; a name this OS or user cannot read does not undo that.
             const QString name = Bootstrap::ProcessName(pid);
-            return name.isEmpty() || name.contains(QLatin1String("throne"), Qt::CaseInsensitive);
+            return name.isEmpty() || name.contains(QLatin1String("thronic"), Qt::CaseInsensitive);
 #else
-            return Bootstrap::ProcessName(pid).contains(QLatin1String("throne"), Qt::CaseInsensitive);
+            return Bootstrap::ProcessName(pid).contains(QLatin1String("thronic"), Qt::CaseInsensitive);
 #endif
         }
 
         // ---- 1. build
 
         void preflightBuild(PreflightReport &report) {
-            QStringList fields{QStringLiteral("Throne " NKR_VERSION), QStringLiteral("Qt ") + QString::fromLatin1(qVersion()),
+            QStringList fields{QStringLiteral("Thronic " NKR_VERSION), QStringLiteral("Qt ") + QString::fromLatin1(qVersion()),
                                QSysInfo::prettyProductName() + QLatin1Char(' ') + QSysInfo::currentCpuArchitecture()};
 #ifdef Q_OS_UNIX
             fields << QStringLiteral("kernel ") + QSysInfo::kernelVersion();
@@ -308,7 +308,7 @@ namespace Engine::Preflight {
                     if (!preflightWritable(path)) {
                         fails << shownPath + QStringLiteral(" is not writable by this user");
 #ifdef Q_OS_UNIX
-                        fixes << QStringLiteral("run Throne (and this check) as the owner of the data dir, or: sudo chown -R %1 %2")
+                        fixes << QStringLiteral("run Thronic (and this check) as the owner of the data dir, or: sudo chown -R %1 %2")
                                      .arg(user, preflightQuote(wd));
 #else
                         fixes << QStringLiteral("give this user write access to it, or pass another --data-dir");
@@ -319,15 +319,15 @@ namespace Engine::Preflight {
                     if (const QStringList open = preflightOpenToOthers(path, &owner); !open.isEmpty()) {
                         if (::geteuid() == 0) {
                             fails << shownPath + QStringLiteral(": ") + open.join(QStringLiteral("; ")) +
-                                         QStringLiteral(" (Throne refuses to run as root with it)");
+                                         QStringLiteral(" (Thronic refuses to run as root with it)");
                         } else {
                             warns << shownPath + QStringLiteral(": ") + open.join(QStringLiteral("; ")) +
-                                         QStringLiteral(", so other users can change the settings that name the programs Throne starts");
+                                         QStringLiteral(", so other users can change the settings that name the programs Thronic starts");
                         }
                         fixes << QStringLiteral("chmod go-w %1").arg(preflightQuote(path));
                     }
                     if (owner != ::geteuid()) {
-                        warns << QStringLiteral("%1 is owned by uid %2, who controls Throne's settings").arg(shownPath).arg(owner);
+                        warns << QStringLiteral("%1 is owned by uid %2, who controls Thronic's settings").arg(shownPath).arg(owner);
                     }
 #endif
                 };
@@ -345,7 +345,7 @@ namespace Engine::Preflight {
             }
 #ifdef Q_OS_UNIX
             if (const QString home = env.value(QStringLiteral("HOME")); home.isEmpty() || QDir::cleanPath(home) == QLatin1String("/")) {
-                report.info(QStringLiteral("HOME is not set (or is /): keep naming the data dir explicitly (--data-dir, THRONE_DATA_DIR or "
+                report.info(QStringLiteral("HOME is not set (or is /): keep naming the data dir explicitly (--data-dir, THRONIC_DATA_DIR or "
                                            "STATE_DIRECTORY)"));
             }
 #else
@@ -406,7 +406,7 @@ namespace Engine::Preflight {
             const qint64 hello = HeadlessInstance::Hello(dataDir.wd, QStringLiteral("--check"), preflightHelloMs);
             if (hello > 0) {
                 instance.pid = hello;
-                instance.who = QStringLiteral("the headless Throne of this data dir");
+                instance.who = QStringLiteral("the headless Thronic of this data dir");
                 preflightAskHealth(dataDir, &instance);
                 QString status;
                 if (instance.health) {
@@ -418,7 +418,7 @@ namespace Engine::Preflight {
                             status);
                 return instance;
             }
-            const QString answered = hello == 0 ? QStringLiteral("; something that is not a headless Throne answered on its instance socket")
+            const QString answered = hello == 0 ? QStringLiteral("; something that is not a headless Thronic answered on its instance socket")
                                                 : QString();
             if (ownerPid <= 0) {
                 report.ok(QStringLiteral("instance: none") + answered);
@@ -430,11 +430,11 @@ namespace Engine::Preflight {
             }
             instance.pid = ownerPid;
             const bool gui = ownerMode == QLatin1String("gui");
-            instance.who = gui ? QStringLiteral("the Throne window that uses this data dir") : QStringLiteral("the owner of this data dir");
+            instance.who = gui ? QStringLiteral("the Thronic window that uses this data dir") : QStringLiteral("the owner of this data dir");
             if (gui) {
-                report.warn(QStringLiteral("instance: the Throne window holds this data dir: %1; Throne --headless exits 3 while it runs")
+                report.warn(QStringLiteral("instance: the Thronic window holds this data dir: %1; Thronic --headless exits 3 while it runs")
                                 .arg(described),
-                            {QStringLiteral("quit the Throne window, or pass another --data-dir")});
+                            {QStringLiteral("quit the Thronic window, or pass another --data-dir")});
             } else if (ownerMode == QLatin1String("headless")) {
                 report.info(QStringLiteral("instance: %1 holds the data dir but did not answer (still starting, or busy)").arg(described) +
                             answered);
@@ -526,14 +526,14 @@ namespace Engine::Preflight {
         Configs::SettingsValues preflightSettings(PreflightReport &report, const Bootstrap::DataDir &dataDir,
                                                   const PreflightInstance &instance) {
             Configs::SettingsValues settings;
-            const QString dbFile = QDir(dataDir.configDir).absoluteFilePath(QStringLiteral("throne.db"));
+            const QString dbFile = QDir(dataDir.configDir).absoluteFilePath(QStringLiteral("thronic.db"));
             const QString shown = preflightNative(dbFile);
-            const QString advice = QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user Throne runs as").arg(shown);
+            const QString advice = QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user Thronic runs as").arg(shown);
             const QFileInfo info(dbFile);
             if (!info.exists()) {
                 report.info(QStringLiteral("settings: no database yet (%1); the checks below use the defaults").arg(shown));
             } else if (!info.isFile()) {
-                report.fail(QStringLiteral("settings: %1 is not a regular file; Throne --headless cannot open it").arg(shown),
+                report.fail(QStringLiteral("settings: %1 is not a regular file; Thronic --headless cannot open it").arg(shown),
                             {QStringLiteral("move it aside")});
             } else {
                 const auto read = preflightReadSettings(dbFile, &settings);
@@ -544,7 +544,7 @@ namespace Engine::Preflight {
                     const QString what = read.read ? QStringLiteral("read from %1").arg(shown)
                                                    : QStringLiteral("none saved yet in %1; the checks below use the defaults").arg(shown);
                     if (denied) {
-                        report.fail(QStringLiteral("settings: %1, but this user cannot write it (or its -wal and -shm files); Throne "
+                        report.fail(QStringLiteral("settings: %1, but this user cannot write it (or its -wal and -shm files); Thronic "
                                                    "--headless exits 78")
                                         .arg(what),
                                     {advice});
@@ -552,12 +552,12 @@ namespace Engine::Preflight {
                         report.info(QStringLiteral("settings: ") + what);
                     }
                 } else if (denied) {
-                    report.fail(QStringLiteral("settings: this user cannot read and write %1 (or its -wal and -shm files); Throne --headless "
+                    report.fail(QStringLiteral("settings: this user cannot read and write %1 (or its -wal and -shm files); Thronic --headless "
                                                "exits 78; the checks below use the defaults")
                                     .arg(shown),
                                 {advice});
                 } else if ((read.code == SQLITE_CORRUPT || read.code == SQLITE_NOTADB) && instance.pid <= 0) {
-                    report.fail(QStringLiteral("settings: %1 is unusable (%2); Throne --headless exits 78; the checks below use the defaults")
+                    report.fail(QStringLiteral("settings: %1 is unusable (%2); Thronic --headless exits 78; the checks below use the defaults")
                                     .arg(shown, read.error),
                                 {QStringLiteral("move %1 and its -wal and -shm files aside to start with an empty database, or restore them "
                                                 "from a backup")
@@ -566,10 +566,10 @@ namespace Engine::Preflight {
                     report.warn(QStringLiteral("settings: cannot read %1 (%2); the checks below use the defaults").arg(shown, read.error));
                 }
             }
-            const QString statsFile = QDir(dataDir.configDir).absoluteFilePath(QStringLiteral("throne_stats.db"));
+            const QString statsFile = QDir(dataDir.configDir).absoluteFilePath(QStringLiteral("thronic_stats.db"));
             if (Configs::DbFilesDenied(statsFile)) {
                 report.warn(QStringLiteral("settings: this user cannot read and write %1 (traffic statistics)").arg(preflightNative(statsFile)),
-                            {QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user Throne runs as")
+                            {QStringLiteral("make %1 and its -wal and -shm files readable and writable by the user Thronic runs as")
                                  .arg(preflightNative(statsFile))});
             }
             return settings;
@@ -587,11 +587,11 @@ namespace Engine::Preflight {
             QStringList fixes;
 #ifdef Q_OS_LINUX
             fixes << QStringLiteral("install OpenSSL 3 (Debian and Ubuntu: libssl3; Fedora: openssl-libs; Alpine: libssl3), and keep the "
-                                    "release's usr/plugins/tls directory next to Throne");
+                                    "release's usr/plugins/tls directory next to Thronic");
 #else
-            fixes << QStringLiteral("reinstall Throne: its TLS plugin is missing");
+            fixes << QStringLiteral("reinstall Thronic: its TLS plugin is missing");
 #endif
-            report.fail(QStringLiteral("TLS: no usable TLS backend (%1); subscription updates and the other downloads Throne makes fail")
+            report.fail(QStringLiteral("TLS: no usable TLS backend (%1); subscription updates and the other downloads Thronic makes fail")
                             .arg(backends.isEmpty() ? QStringLiteral("none found")
                                                     : QStringLiteral("found: ") + backends.join(QStringLiteral(", "))),
                         fixes);
@@ -601,7 +601,7 @@ namespace Engine::Preflight {
 
         struct PreflightCore {
             QString path;
-            // ThroneCore --check answered with its JSON line.
+            // ThronicCore --check answered with its JSON line.
             bool reported = false;
             QJsonObject report;
         };
@@ -639,7 +639,7 @@ namespace Engine::Preflight {
             const QFileInfo info(core.path);
             if (!info.exists()) {
                 report.fail(QStringLiteral("core: %1 is missing").arg(shown),
-                            {QStringLiteral("reinstall Throne: ThroneCore must sit next to the Throne binary")});
+                            {QStringLiteral("reinstall Thronic: ThronicCore must sit next to the Thronic binary")});
                 return core;
             }
             if (!info.isFile() || !info.isExecutable()) {
@@ -648,7 +648,7 @@ namespace Engine::Preflight {
                             {QStringLiteral("chmod +x %1").arg(preflightQuote(core.path))});
 #else
                 report.fail(QStringLiteral("core: %1 is not an executable file").arg(shown),
-                            {QStringLiteral("reinstall Throne")});
+                            {QStringLiteral("reinstall Thronic")});
 #endif
                 return core;
             }
@@ -656,8 +656,8 @@ namespace Engine::Preflight {
             QProcess process;
             QProcessEnvironment childEnv = Sys::ServiceManager::ChildEnvironment(env);
             // An older core without --check would wait for this socket instead of failing at once.
-            childEnv.remove(QStringLiteral("THRONE_CORE_SOCKET"));
-            childEnv.remove(QStringLiteral("THRONE_GUARD"));
+            childEnv.remove(QStringLiteral("THRONIC_CORE_SOCKET"));
+            childEnv.remove(QStringLiteral("THRONIC_GUARD"));
             process.setProcessEnvironment(childEnv);
             process.setStandardInputFile(QProcess::nullDevice());
             Configs_sys::SetIsolatedChildren(true);
@@ -694,11 +694,11 @@ namespace Engine::Preflight {
             if (!core.reported) {
                 const int code = process.exitCode();
                 if (error.contains(QLatin1String("parent check"))) {
-                    report.fail(QStringLiteral("core: %1 refuses to run under this Throne").arg(shown) + errorSuffix,
-                                {QStringLiteral("Throne and ThroneCore must come from the same release and sit in the same directory")});
-                } else if (code == 0 || error.contains(QLatin1String("THRONE_CORE_SOCKET"))) {
-                    report.warn(QStringLiteral("core: %1 does not support --check (an older ThroneCore?)").arg(shown) + skipped,
-                                {QStringLiteral("install Throne and ThroneCore from the same release")});
+                    report.fail(QStringLiteral("core: %1 refuses to run under this Thronic").arg(shown) + errorSuffix,
+                                {QStringLiteral("Thronic and ThronicCore must come from the same release and sit in the same directory")});
+                } else if (code == 0 || error.contains(QLatin1String("THRONIC_CORE_SOCKET"))) {
+                    report.warn(QStringLiteral("core: %1 does not support --check (an older ThronicCore?)").arg(shown) + skipped,
+                                {QStringLiteral("install Thronic and ThronicCore from the same release")});
                 } else {
                     report.fail(QStringLiteral("core: %1 exited with code %2").arg(shown).arg(code) + errorSuffix, buildFix);
                 }
@@ -773,13 +773,13 @@ namespace Engine::Preflight {
             Q_UNUSED(core)
             Q_UNUSED(corePath)
             if (Configs::KnownAdmin().value_or(false)) {
-                report.ok(QStringLiteral("Tun: available (Throne runs elevated)"));
+                report.ok(QStringLiteral("Tun: available (Thronic runs elevated)"));
             } else if (preflightCoreGranted()) {
                 report.ok(QStringLiteral("Tun: available (the core runs elevated through its scheduled task)"));
             } else {
-                report.warn(QStringLiteral("Tun: unavailable: neither Throne nor its core runs elevated") + preflightGrantState() + remembered,
-                            {QStringLiteral("grant the core administrator rights once from the Throne window (Tun mode asks for it), run "
-                                            "Throne from an elevated prompt, or as a Windows service (Throne --headless --service)")});
+                report.warn(QStringLiteral("Tun: unavailable: neither Thronic nor its core runs elevated") + preflightGrantState() + remembered,
+                            {QStringLiteral("grant the core administrator rights once from the Thronic window (Tun mode asks for it), run "
+                                            "Thronic from an elevated prompt, or as a Windows service (Thronic --headless --service)")});
             }
 #else
             Q_UNUSED(core)
@@ -819,7 +819,7 @@ namespace Engine::Preflight {
                 if (euid != 0) {
                     problems << QStringLiteral("the core does not run as root");
                     fixes << preflightElevationFixes(
-                        {QStringLiteral("run Throne as root (a root systemd unit), or make the core setuid root: sudo chown root:root %1 && "
+                        {QStringLiteral("run Thronic as root (a root systemd unit), or make the core setuid root: sudo chown root:root %1 && "
                                         "sudo chmod u+s %1")
                              .arg(corePath)});
                     if (netAdmin == true) fixes << QStringLiteral("a unit that grants capabilities instead of root cannot use it");
@@ -865,14 +865,14 @@ namespace Engine::Preflight {
             Q_UNUSED(core)
             Q_UNUSED(corePath)
             if (Configs::KnownAdmin().value_or(false)) {
-                report.ok(QStringLiteral("kill switch: available (Throne runs elevated); ") + setting);
+                report.ok(QStringLiteral("kill switch: available (Thronic runs elevated); ") + setting);
             } else if (preflightCoreGranted()) {
                 report.ok(QStringLiteral("kill switch: available (the core runs elevated through its scheduled task); ") + setting);
             } else {
-                report.warn(QStringLiteral("kill switch: unavailable: neither Throne nor its core runs elevated") + preflightGrantState() +
+                report.warn(QStringLiteral("kill switch: unavailable: neither Thronic nor its core runs elevated") + preflightGrantState() +
                                 QStringLiteral("; ") + setting,
-                            {QStringLiteral("grant the core administrator rights once from the Throne window, run Throne elevated, or "
-                                            "as a Windows service (Throne --headless --service)")});
+                            {QStringLiteral("grant the core administrator rights once from the Thronic window, run Thronic elevated, or "
+                                            "as a Windows service (Thronic --headless --service)")});
             }
 #else
             Q_UNUSED(core)
@@ -945,7 +945,7 @@ namespace Engine::Preflight {
             switch (api.key) {
                 case PreflightApi::Key::Settings:
                     if (RemoteApi::KeyFromText(settings.remote_api_key).isEmpty()) {
-                        report.warn(QStringLiteral("API key: remote_api_key in the settings is missing or invalid, so the Throne API will not "
+                        report.warn(QStringLiteral("API key: remote_api_key in the settings is missing or invalid, so the Thronic API will not "
                                                    "listen (key_invalid)"),
                                     {QStringLiteral("pass --api-key-file FILE (create one with: thronectl keygen -o FILE)")});
                     } else {
@@ -959,7 +959,7 @@ namespace Engine::Preflight {
                     if (file.error.isEmpty()) {
                         report.ok(QStringLiteral("API key: %1 (%2)").arg(shown, source));
                     } else {
-                        report.fail(QStringLiteral("API key: %1 (%2) is not usable: %3; Throne --headless exits 78").arg(shown, source, file.error),
+                        report.fail(QStringLiteral("API key: %1 (%2) is not usable: %3; Thronic --headless exits 78").arg(shown, source, file.error),
                                     {QStringLiteral("create one with: thronectl keygen -o %1").arg(preflightQuote(api.keyFile))});
                     }
                     return;
@@ -978,7 +978,7 @@ namespace Engine::Preflight {
                     if (file.error.isEmpty()) {
                         report.ok(QStringLiteral("API key: %1").arg(shown));
                     } else {
-                        report.warn(QStringLiteral("API key: %1 is not usable (%2), so the Throne API may not listen").arg(shown, file.error),
+                        report.warn(QStringLiteral("API key: %1 is not usable (%2), so the Thronic API may not listen").arg(shown, file.error),
                                     {QStringLiteral("delete it to have a new key created at the next start, or write one with: thronectl "
                                                     "keygen -o %1")
                                          .arg(preflightQuote(api.keyFile))});
@@ -996,9 +996,9 @@ namespace Engine::Preflight {
             // The core binds it, with its own privileges (root, or CAP_NET_BIND_SERVICE through setcap).
             bool byCore = false;
             QStringList fixes;
-            // Its address is gone at times (an explicit API address); Throne waits for it.
+            // Its address is gone at times (an explicit API address); Thronic waits for it.
             bool mayWaitForAddress = false;
-            // The Throne API itself, which a running instance holds only while its HEALTH says it listens there.
+            // The Thronic API itself, which a running instance holds only while its HEALTH says it listens there.
             bool api = false;
             // How to move it elsewhere, as a fix clause ("pick another: ...").
             QString change;
@@ -1085,7 +1085,7 @@ namespace Engine::Preflight {
 
         // Why a running headless owner is not the holder, for the FAIL line.
         QString preflightNotHeldNote(const PreflightInstance &instance, const PreflightListener &listener) {
-            const QString owner = QStringLiteral("; the headless Throne of this data dir (PID %1)").arg(instance.pid);
+            const QString owner = QStringLiteral("; the headless Thronic of this data dir (PID %1)").arg(instance.pid);
             if (!listener.api) return owner + QStringLiteral(" runs no profile now");
             QString note;
             if (instance.apiState == QLatin1String("listening") || instance.apiState == QLatin1String("address_missing")) {
@@ -1123,7 +1123,7 @@ namespace Engine::Preflight {
             QList<PreflightListener> listeners;
             if (api.enabled) {
                 PreflightListener listener;
-                listener.label = QStringLiteral("the Throne API, ") + api.source;
+                listener.label = QStringLiteral("the Thronic API, ") + api.source;
                 listener.address = api.bind;
                 listener.port = api.port;
                 listener.change = QStringLiteral("pick another: --api-listen 127.0.0.1:PORT");
@@ -1132,7 +1132,7 @@ namespace Engine::Preflight {
                 listener.api = true;
                 listeners << listener;
             } else {
-                report.info(QStringLiteral("port: the Throne API is off (%1)").arg(api.source));
+                report.info(QStringLiteral("port: the Thronic API is off (%1)").arg(api.source));
             }
 
             if (settings.disable_mixed_inbound) {
@@ -1236,7 +1236,7 @@ namespace Engine::Preflight {
                         break;
                     case PreflightBind::NoAddress:
                         if (listener.mayWaitForAddress) {
-                            report.warn(QStringLiteral("port %1 (%2): the address is not on this computer now; Throne --headless waits up "
+                            report.warn(QStringLiteral("port %1 (%2): the address is not on this computer now; Thronic --headless waits up "
                                                        "to 30 s for it at start")
                                             .arg(where, listener.label));
                         } else {
@@ -1269,12 +1269,12 @@ namespace Engine::Preflight {
                     }
                 }
                 if (!carries) continue;
-                // A Throne Tun adapter is ours whatever type the OS gives it (wintun may not report a tun-like one).
-                const bool throneTun = netif.name().startsWith(QLatin1String(Sys::HostTun::kTunName), Qt::CaseInsensitive) ||
+                // A Thronic Tun adapter is ours whatever type the OS gives it (wintun may not report a tun-like one).
+                const bool thronicTun = netif.name().startsWith(QLatin1String(Sys::HostTun::kTunName), Qt::CaseInsensitive) ||
                                        netif.humanReadableName().startsWith(QLatin1String(Sys::HostTun::kTunName), Qt::CaseInsensitive);
                 // Wifi is Ieee80211.
                 const bool lanLike = netif.type() == QNetworkInterface::Ethernet || netif.type() == QNetworkInterface::Wifi;
-                return !throneTun && lanLike ? netif.humanReadableName() : QString();
+                return !thronicTun && lanLike ? netif.humanReadableName() : QString();
             }
             return {};
         }
@@ -1288,14 +1288,14 @@ namespace Engine::Preflight {
 #endif
             if (const auto other = Sys::HostPresence::OtherHeadless(); other.has_value()) {
                 if (QDir::cleanPath(other->dataDir).compare(QDir::cleanPath(dataDir.wd.absolutePath()), pathCase) == 0) {
-                    report.info(QStringLiteral("host: the headless Throne of this data dir runs (PID %1)").arg(other->pid));
+                    report.info(QStringLiteral("host: the headless Thronic of this data dir runs (PID %1)").arg(other->pid));
                 } else {
-                    report.info(QStringLiteral("host: another headless Throne runs on this computer (PID %1, data dir %2, version %3); only "
-                                               "one Throne can run Tun at a time")
+                    report.info(QStringLiteral("host: another headless Thronic runs on this computer (PID %1, data dir %2, version %3); only "
+                                               "one Thronic can run Tun at a time")
                                     .arg(QString::number(other->pid), preflightNative(other->dataDir), other->version));
                 }
             } else {
-                report.info(QStringLiteral("host: no other headless Throne on this computer"));
+                report.info(QStringLiteral("host: no other headless Thronic on this computer"));
             }
             const QString conflict = Sys::HostTun::Conflict(settings.vpn_tun_ipv4_cidr, 0);
             if (conflict.isEmpty()) {
@@ -1315,7 +1315,7 @@ namespace Engine::Preflight {
                                  .arg(lanOwner)});
             } else {
                 report.warn(QStringLiteral("Tun owner: %1").arg(conflict),
-                            {QStringLiteral("stop the other Throne or VPN before turning Tun on; when it only holds the Tun address, "
+                            {QStringLiteral("stop the other Thronic or VPN before turning Tun on; when it only holds the Tun address, "
                                             "thronectl settings set tun_ipv4_cidr=CIDR also works")});
             }
         }
@@ -1352,19 +1352,19 @@ namespace Engine::Preflight {
             if (options.service) {
                 parts << QStringLiteral("the Windows SCM (--service: start progress, RUNNING and the exit code are reported)");
                 mode = HeadlessCli::RestartMode::Exit;
-                why = QStringLiteral("--service: the service's recovery actions start Throne again (sc failure, sc failureflag 1)");
+                why = QStringLiteral("--service: the service's recovery actions start Thronic again (sc failure, sc failureflag 1)");
             } else if (parts.isEmpty()) {
-                parts << QStringLiteral("none (Throne --headless --service runs under the Windows SCM, where a restart request exits with 75 "
+                parts << QStringLiteral("none (Thronic --headless --service runs under the Windows SCM, where a restart request exits with 75 "
                                         "for the service's recovery actions)");
             }
-            const QString execText = QStringLiteral("starts Throne again as a new process, which waits for this one to exit");
+            const QString execText = QStringLiteral("starts Thronic again as a new process, which waits for this one to exit");
 #else
             if (parts.isEmpty()) parts << QStringLiteral("no service manager detected");
-            const QString execText = QStringLiteral("re-executes Throne in place");
+            const QString execText = QStringLiteral("re-executes Thronic in place");
 #endif
             const QString restart = mode == HeadlessCli::RestartMode::Exec
                                         ? execText
-                                        : QStringLiteral("exits with 75 for the service manager to start Throne again");
+                                        : QStringLiteral("exits with 75 for the service manager to start Thronic again");
             report.info(QStringLiteral("supervisor: %1; a restart request %2 (restart mode %3: %4)")
                             .arg(parts.join(QStringLiteral(", ")), restart, HeadlessCli::RestartModeName(mode), why));
         }

@@ -29,20 +29,20 @@ typedef BOOL(WINAPI *MINIDUMPWRITEDUMP)(
 
 // Resolved from kernel32 at run time: MinGW's werapi.h lacks the flag, and wer.lib is not linked.
 typedef HRESULT(WINAPI *WERSETFLAGS)(DWORD dwFlags);
-static const DWORD THRONE_WER_FAULT_REPORTING_NO_UI = 0x20;
+static const DWORD THRONIC_WER_FAULT_REPORTING_NO_UI = 0x20;
 
 #if defined(_M_ARM64) || defined(__aarch64__)
-#define THRONE_ARCH L"arm64"
-#define THRONE_ARCH_A "arm64"
+#define THRONIC_ARCH L"arm64"
+#define THRONIC_ARCH_A "arm64"
 #elif defined(_M_X64) || defined(__x86_64__)
-#define THRONE_ARCH L"amd64"
-#define THRONE_ARCH_A "amd64"
+#define THRONIC_ARCH L"amd64"
+#define THRONIC_ARCH_A "amd64"
 #elif defined(_M_IX86) || defined(__i386__)
-#define THRONE_ARCH L"386"
-#define THRONE_ARCH_A "386"
+#define THRONIC_ARCH L"386"
+#define THRONIC_ARCH_A "386"
 #else
-#define THRONE_ARCH L"unknown"
-#define THRONE_ARCH_A "unknown"
+#define THRONIC_ARCH L"unknown"
+#define THRONIC_ARCH_A "unknown"
 #endif
 
 // MiniDumpWithIndirectlyReferencedMemory is what makes objects on the stacks readable.
@@ -55,14 +55,14 @@ static const MINIDUMP_TYPE DUMP_TYPE = static_cast<MINIDUMP_TYPE>(
     MiniDumpWithProcessThreadData);
 
 // Failures that reach us with no SEH record get a synthesized one carrying these.
-#define THRONE_EXC_TERMINATE    0xE0544501
-#define THRONE_EXC_PURECALL     0xE0544502
-#define THRONE_EXC_INVALIDPARAM 0xE0544503
-#define THRONE_EXC_ABORT        0xE0544504
-#define THRONE_EXC_NEWFAIL      0xE0544505
+#define THRONIC_EXC_TERMINATE    0xE0544501
+#define THRONIC_EXC_PURECALL     0xE0544502
+#define THRONIC_EXC_INVALIDPARAM 0xE0544503
+#define THRONIC_EXC_ABORT        0xE0544504
+#define THRONIC_EXC_NEWFAIL      0xE0544505
 
 // Streams at or above LastReservedStream are free for application use.
-static const ULONG32 THRONE_LOG_STREAM = 0x10000;
+static const ULONG32 THRONIC_LOG_STREAM = 0x10000;
 
 static wchar_t g_dumpPathTemplate[MAX_PATH] = L"";
 static bool g_crashDirReady = false;
@@ -88,11 +88,11 @@ static const char *ExceptionName(DWORD code) {
         case 0xE06D7363: return "C++ exception (unhandled)";
         case 0xC0000409: return "STACK_BUFFER_OVERRUN / __fastfail";
         case 0xC0000374: return "HEAP_CORRUPTION";
-        case THRONE_EXC_TERMINATE: return "std::terminate (uncaught C++ exception)";
-        case THRONE_EXC_PURECALL: return "pure virtual call";
-        case THRONE_EXC_INVALIDPARAM: return "CRT invalid parameter";
-        case THRONE_EXC_ABORT: return "abort()";
-        case THRONE_EXC_NEWFAIL: return "operator new failed";
+        case THRONIC_EXC_TERMINATE: return "std::terminate (uncaught C++ exception)";
+        case THRONIC_EXC_PURECALL: return "pure virtual call";
+        case THRONIC_EXC_INVALIDPARAM: return "CRT invalid parameter";
+        case THRONIC_EXC_ABORT: return "abort()";
+        case THRONIC_EXC_NEWFAIL: return "operator new failed";
         default: return "unknown";
     }
 }
@@ -143,12 +143,12 @@ static void WriteSidecar(const wchar_t *path, EXCEPTION_POINTERS *pException, bo
     SYSTEMTIME st;
     GetLocalTime(&st);
 
-    AppendA(file, "Throne crash report\r\n===================\r\n");
+    AppendA(file, "Thronic crash report\r\n===================\r\n");
     wsprintfA(line, "time      : %04d-%02d-%02d %02d:%02d:%02d\r\n",
               st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
     AppendA(file, line);
     AppendA(file, "version   : " NKR_VERSION "\r\n");
-    AppendA(file, "arch      : " THRONE_ARCH_A "\r\n");
+    AppendA(file, "arch      : " THRONIC_ARCH_A "\r\n");
     AppendA(file, "built     : " __DATE__ " " __TIME__ "\r\n");
     wsprintfA(line, "pid/tid   : %lu / %lu\r\n", GetCurrentProcessId(), GetCurrentThreadId());
     AppendA(file, line);
@@ -221,11 +221,11 @@ static void WriteCrashArtifacts(EXCEPTION_POINTERS *pException) {
 
     wchar_t dumpPath[MAX_PATH];
     wchar_t sidecarPath[MAX_PATH];
-    wsprintfW(dumpPath, L"%s\\Throne_%s_%s_%04d%02d%02d-%02d%02d%02d.dmp",
-              dumpDir, L"" NKR_VERSION, THRONE_ARCH,
+    wsprintfW(dumpPath, L"%s\\Thronic_%s_%s_%04d%02d%02d-%02d%02d%02d.dmp",
+              dumpDir, L"" NKR_VERSION, THRONIC_ARCH,
               st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
-    wsprintfW(sidecarPath, L"%s\\Throne_%s_%s_%04d%02d%02d-%02d%02d%02d.txt",
-              dumpDir, L"" NKR_VERSION, THRONE_ARCH,
+    wsprintfW(sidecarPath, L"%s\\Thronic_%s_%s_%04d%02d%02d-%02d%02d%02d.txt",
+              dumpDir, L"" NKR_VERSION, THRONIC_ARCH,
               st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
 
     bool dumpWritten = false;
@@ -243,7 +243,7 @@ static void WriteCrashArtifacts(EXCEPTION_POINTERS *pException) {
                 dumpInfo.ClientPointers = FALSE;
 
                 MINIDUMP_USER_STREAM logStream;
-                logStream.Type = THRONE_LOG_STREAM;
+                logStream.Type = THRONIC_LOG_STREAM;
                 logStream.BufferSize = BuildLogStream();
                 logStream.Buffer = g_logStream;
                 MINIDUMP_USER_STREAM_INFORMATION streamInfo;
@@ -265,7 +265,7 @@ static void WriteCrashArtifacts(EXCEPTION_POINTERS *pException) {
         if (err != nullptr && err != INVALID_HANDLE_VALUE) {
             char narrow[MAX_PATH * 3] = "";
             WideCharToMultiByte(CP_UTF8, 0, dumpDir, -1, narrow, sizeof(narrow) - 1, nullptr, nullptr);
-            AppendA(err, "Throne crashed; a crash report was saved to ");
+            AppendA(err, "Thronic crashed; a crash report was saved to ");
             AppendA(err, narrow);
             AppendA(err, "\r\n");
         }
@@ -278,13 +278,13 @@ static void WriteCrashArtifacts(EXCEPTION_POINTERS *pException) {
     wchar_t addrHex[17];
     HexPtrW(addrHex, record != nullptr ? record->ExceptionAddress : nullptr);
     wsprintfW(msg,
-              L"Throne %s (%s) crashed.\n\nException: 0x%08X\nAddress: 0x%s\n\n"
+              L"Thronic %s (%s) crashed.\n\nException: 0x%08X\nAddress: 0x%s\n\n"
               L"A crash report was saved to:\n%s\n\nPlease attach the .txt file (and the .dmp if you can) to a bug report.",
-              L"" NKR_VERSION, THRONE_ARCH,
+              L"" NKR_VERSION, THRONIC_ARCH,
               record != nullptr ? record->ExceptionCode : 0,
               addrHex,
               dumpDir);
-    MessageBoxW(nullptr, msg, L"Throne crashed", MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
+    MessageBoxW(nullptr, msg, L"Thronic crashed", MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
 }
 
 LONG __stdcall CreateCrashHandler(EXCEPTION_POINTERS *pException) {
@@ -318,17 +318,17 @@ static void ReportSynthetic(DWORD code) {
     TerminateProcess(GetCurrentProcess(), code);
 }
 
-static void OnTerminate() { ReportSynthetic(THRONE_EXC_TERMINATE); }
+static void OnTerminate() { ReportSynthetic(THRONIC_EXC_TERMINATE); }
 
-static void OnPureCall() { ReportSynthetic(THRONE_EXC_PURECALL); }
+static void OnPureCall() { ReportSynthetic(THRONIC_EXC_PURECALL); }
 
 static void OnInvalidParameter(const wchar_t *, const wchar_t *, const wchar_t *, unsigned int, uintptr_t) {
-    ReportSynthetic(THRONE_EXC_INVALIDPARAM);
+    ReportSynthetic(THRONIC_EXC_INVALIDPARAM);
 }
 
-static void OnAbort(int) { ReportSynthetic(THRONE_EXC_ABORT); }
+static void OnAbort(int) { ReportSynthetic(THRONIC_EXC_ABORT); }
 
-static void OnNewFailed() { ReportSynthetic(THRONE_EXC_NEWFAIL); }
+static void OnNewFailed() { ReportSynthetic(THRONIC_EXC_NEWFAIL); }
 
 void Windows_SetCrashHandler(bool interactive) {
     g_interactive = interactive;
@@ -343,7 +343,7 @@ void Windows_SetCrashHandler(bool interactive) {
         const WERSETFLAGS werSetFlags = kernel != nullptr
             ? reinterpret_cast<WERSETFLAGS>(reinterpret_cast<void (*)()>(GetProcAddress(kernel, "WerSetFlags")))
             : nullptr;
-        if (werSetFlags != nullptr) werSetFlags(THRONE_WER_FAULT_REPORTING_NO_UI);
+        if (werSetFlags != nullptr) werSetFlags(THRONIC_WER_FAULT_REPORTING_NO_UI);
 #if defined(_MSC_VER) && defined(_DEBUG)
         _CrtSetReportMode(_CRT_ASSERT, _CRTDBG_MODE_FILE);
         _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);
@@ -423,7 +423,7 @@ static WerRegistration RegisterWerApp(const wchar_t *exeName, const wchar_t *fol
 
 void Windows_ConfigureWER(bool onlyIfAbsent) {
     if (!g_crashDirReady) return;
-    // A non-interactive run is headless whatever the caller passed: the GUI and the service share Throne.exe's key.
+    // A non-interactive run is headless whatever the caller passed: the GUI and the service share Thronic.exe's key.
     const bool keepExisting = onlyIfAbsent || !g_interactive;
 
     wchar_t exePath[MAX_PATH] = L"";
@@ -435,26 +435,26 @@ void Windows_ConfigureWER(bool onlyIfAbsent) {
 
     // The core is a separate process: its fatal Go runtime aborts are invisible to anything installed in this one.
     const WerRegistration self = RegisterWerApp(exeName, g_dumpPathTemplate, keepExisting);
-    const WerRegistration core = RegisterWerApp(L"ThroneCore.exe", g_dumpPathTemplate, keepExisting);
+    const WerRegistration core = RegisterWerApp(L"ThronicCore.exe", g_dumpPathTemplate, keepExisting);
     const QString selfName = QString::fromWCharArray(exeName);
     if (self == WerRegistration::Failed || core == WerRegistration::Failed) {
         LOG_INFO("WER LocalDumps not registered (needs admin); crashes that bypass "
                  "the exception filter will go to %LOCALAPPDATA%\\CrashDumps if "
                  "LocalDumps is enabled machine-wide");
     } else if (self == WerRegistration::Kept && core == WerRegistration::Kept) {
-        LOG_INFO(QStringLiteral("WER LocalDumps already registered for %1 and ThroneCore.exe; left as is").arg(selfName));
+        LOG_INFO(QStringLiteral("WER LocalDumps already registered for %1 and ThronicCore.exe; left as is").arg(selfName));
     } else if (self == WerRegistration::Kept || core == WerRegistration::Kept) {
         LOG_INFO(QStringLiteral("WER LocalDumps registered for %1; the existing key for %2 was left as is")
-                     .arg(self == WerRegistration::Written ? selfName : QStringLiteral("ThroneCore.exe"),
-                          self == WerRegistration::Kept ? selfName : QStringLiteral("ThroneCore.exe")));
+                     .arg(self == WerRegistration::Written ? selfName : QStringLiteral("ThronicCore.exe"),
+                          self == WerRegistration::Kept ? selfName : QStringLiteral("ThronicCore.exe")));
     } else {
-        LOG_INFO(QStringLiteral("WER LocalDumps registered for %1 and ThroneCore.exe").arg(selfName));
+        LOG_INFO(QStringLiteral("WER LocalDumps registered for %1 and ThronicCore.exe").arg(selfName));
     }
 }
 
 bool Windows_RegisterWerDumps(const wchar_t *guiExeName, const wchar_t *folder) {
     if (guiExeName == nullptr || *guiExeName == L'\0' || folder == nullptr || *folder == L'\0') return false;
     const bool gui = RegisterWerApp(guiExeName, folder, false) == WerRegistration::Written;
-    const bool core = RegisterWerApp(L"ThroneCore.exe", folder, false) == WerRegistration::Written;
+    const bool core = RegisterWerApp(L"ThronicCore.exe", folder, false) == WerRegistration::Written;
     return gui && core;
 }

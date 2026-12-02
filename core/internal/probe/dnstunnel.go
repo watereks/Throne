@@ -182,7 +182,7 @@ func collectMaskedBridges(bridges map[netip.AddrPort]xrayProbeRoute, xrayConfig 
 			if len(rule.InboundTag) != 0 && !slices.Contains(rule.InboundTag, tag) {
 				continue
 			}
-			if tag == "throne-bridge" && rule.BalancerTag != "" {
+			if tag == "thronic-bridge" && rule.BalancerTag != "" {
 				// The balancer selects at dial time; do not under-budget a slow member.
 				for i := range hops {
 					route = route.either(chain(i))
@@ -191,7 +191,7 @@ func collectMaskedBridges(bridges map[netip.AddrPort]xrayProbeRoute, xrayConfig 
 			}
 			if i, found := byTag[rule.OutboundTag]; found {
 				candidate := chain(i)
-				if tag != "throne-bridge" {
+				if tag != "thronic-bridge" {
 					route = candidate
 					break
 				}

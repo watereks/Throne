@@ -24,7 +24,7 @@ namespace Configs {
     {
         // Streams per connection; 0 is Xray's 8 and -1 sends TCP outside the mux.
         int concurrency = 8;
-        // Throne's Xray fork caps the pool here; 0 leaves it unbounded.
+        // Thronic's Xray fork caps the pool here; 0 leaves it unbounded.
         int max_connections = 0;
         // 0 carries UDP on the TCP connections, -1 sends it outside the mux.
         int xudp_concurrency = 16;

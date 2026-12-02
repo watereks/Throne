@@ -398,7 +398,7 @@ namespace Configs {
                 else if (key == "randomtrailers" || key == "random_trailers") random_trailers = ParseAmneziaBool(value), enable_amnezia = true;
                 else if (key == "disablecookies" || key == "disable_cookies") disable_cookies = ParseAmneziaBool(value), enable_amnezia = true;
                 else if (key == "allowedips") allowedIps << value.remove(' ').split(',', Qt::SkipEmptyParts);
-                // wg-quick's host-side settings: Throne owns DNS and routing.
+                // wg-quick's host-side settings: Thronic owns DNS and routing.
                 else if (key != "dns" && key != "listenport" && key != "table" && key != "fwmark" && key != "saveconfig" &&
                          key != "preup" && key != "postup" && key != "predown" && key != "postdown") {
                     ParseDiag::Warn(rawKey, QCoreApplication::translate("Validation", "Unknown setting, ignored."));
@@ -408,7 +408,7 @@ namespace Configs {
                 ParseDiag::Warn("[Peer]", QCoreApplication::translate("Validation", "Only the last of the %1 [Peer] sections is used.").arg(peers));
             }
             if (!allowedIps.isEmpty() && !wireguardFullTunnel(allowedIps)) {
-                ParseDiag::Warn("AllowedIPs", QCoreApplication::translate("Validation", "Ignored; Throne sends all traffic of this profile through the tunnel."),
+                ParseDiag::Warn("AllowedIPs", QCoreApplication::translate("Validation", "Ignored; Thronic sends all traffic of this profile through the tunnel."),
                                 allowedIps.join(", "));
             }
             FixAddress();
@@ -543,7 +543,7 @@ namespace Configs {
             QStringList allowedIps;
             for (const auto& ip : first.allowed_ips) allowedIps << QString::fromStdString(ip).remove(' ').split(',', Qt::SkipEmptyParts);
             if (!allowedIps.isEmpty() && !wireguardFullTunnel(allowedIps)) {
-                ParseDiag::Warn("peers[0].allowed-ips", QCoreApplication::translate("Validation", "Ignored; Throne sends all traffic of this profile through the tunnel."),
+                ParseDiag::Warn("peers[0].allowed-ips", QCoreApplication::translate("Validation", "Ignored; Thronic sends all traffic of this profile through the tunnel."),
                                 allowedIps.join(", "));
             }
             if (object.peers.size() > 1) {

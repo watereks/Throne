@@ -20,7 +20,7 @@ namespace Configs {
             return QStringLiteral("auto");
         }
 
-        // Throne's own links write none for the empty encoding.
+        // Thronic's own links write none for the empty encoding.
         QString vmessImportPacketEncoding(const QString &raw)
         {
             const QString value = raw.trimmed();
@@ -30,7 +30,7 @@ namespace Configs {
             return {};
         }
 
-        // The TLS::ExportToLink items the V2RayN fields already carry; the rest travels in throneExtra.
+        // The TLS::ExportToLink items the V2RayN fields already carry; the rest travels in thronicExtra.
         const QStringList v2rayNTlsKeys = {"security", "sni", "allowInsecure", "alpn", "cs", "fp"};
     }
 
@@ -84,8 +84,8 @@ namespace Configs {
                     tls->cipher_suites = ImportTlsCipherSuites(splitCipherSuites(objN["cs"].toString()), "cs");
                 }
 
-                // throneExtra holds what the V2RayN schema cannot; the dummy authority only satisfies QUrl.
-                if (const auto extra = objN["throneExtra"].toString(); !extra.isEmpty()) {
+                // thronicExtra holds what the V2RayN schema cannot; the dummy authority only satisfies QUrl.
+                if (const auto extra = objN["thronicExtra"].toString(); !extra.isEmpty()) {
                     const QString extraLink = "vmess://x@127.0.0.1:1?" + extra;
                     transport->ParseFromLink(extraLink);
                     multiplex->ParseFromLink(extraLink);
@@ -205,7 +205,7 @@ namespace Configs {
         };
         if (!tls->cipher_suites.isEmpty()) object["cs"] = tls->cipher_suites.join(':');
         if (tls->insecure) object["allowInsecure"] = QStringLiteral("1");
-        if (!extra.isEmpty()) object["throneExtra"] = extra.toString(QUrl::FullyEncoded);
+        if (!extra.isEmpty()) object["thronicExtra"] = extra.toString(QUrl::FullyEncoded);
         const auto payload = QJsonDocument(object).toJson(QJsonDocument::Compact).toBase64();
         return QStringLiteral("vmess://") + QString::fromLatin1(payload);
     }

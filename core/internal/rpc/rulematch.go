@@ -4,8 +4,8 @@ import (
 	"slices"
 	"sync"
 
-	"ThroneCore/internal/boxmain"
-	"ThroneCore/internal/rulematch"
+	"ThronicCore/internal/boxmain"
+	"ThronicCore/internal/rulematch"
 
 	"github.com/gofrs/uuid/v5"
 	"github.com/sagernet/sing-box/adapter"

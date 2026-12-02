@@ -52,7 +52,7 @@ static QString autoRunUserName() {
 
 static QString autoRunTaskName(const QString &seed) {
     const QByteArray hash = QCryptographicHash::hash(seed.toUtf8(), QCryptographicHash::Md5).toHex().left(8);
-    return "Throne AutoRun " + QString::fromLatin1(hash);
+    return "Thronic AutoRun " + QString::fromLatin1(hash);
 }
 
 static QString autoRunExeKey(const QString &exePath = QCoreApplication::applicationFilePath()) {
@@ -68,7 +68,7 @@ static QString userTaskName(const QString &exePath = QCoreApplication::applicati
     return autoRunTaskName(autoRunExeKey(exePath) + "|" + autoRunUserSid());
 }
 
-// With a current core elevation grant Throne itself starts as a standard user.
+// With a current core elevation grant Thronic itself starts as a standard user.
 static bool autoRunElevated() {
     return Windows_IsInAdmin() && !Configs::dataManager->settingsRepo->disable_run_admin
         && Sys::CoreElevation::CurrentStatus() != Sys::CoreElevation::Status::Granted;

@@ -132,7 +132,7 @@
   </layout>
  </widget>
  <resources>
-  <include location="../../res/Throne.qrc"/>
+  <include location="../../res/Thronic.qrc"/>
  </resources>
  <connections/>
 </ui>

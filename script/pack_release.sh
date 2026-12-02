@@ -16,7 +16,7 @@ mkdir -p "$WORK/logs" "$DEPLOY"
 untar() {
     local glob="$1"
     shift
-    find download-artifact -path "*/Throne-*-$glob/artifacts.tgz" -not -path '*-Common-*' -print0 |
+    find download-artifact -path "*/Thronic-*-$glob/artifacts.tgz" -not -path '*-Common-*' -print0 |
         xargs -0 -r -I{} -P "$JOBS" tar xzf {} "$@"
 }
 
@@ -34,28 +34,28 @@ build_installer() {
         "/DAppVersionPatch=${parts[2]:-0}" \
         "/DAppVersionBuild=${parts[3]:-0}" \
         "/O$(cygpath -w "$DEPLOY")" \
-        "/FThrone-$TAG-windows-universal-installer" \
+        "/FThronic-$TAG-windows-universal-installer" \
         "$(cygpath -w "$ROOT/script/windows_installer.iss")"
 }
 
-# Hard links give the archive its Throne/ root without moving a dir other tasks still read.
+# Hard links give the archive its Thronic/ root without moving a dir other tasks still read.
 zip_dir() {
     mkdir -p "$WORK/$2"
-    cp -al "$DEPLOY/$1" "$WORK/$2/Throne"
+    cp -al "$DEPLOY/$1" "$WORK/$2/Thronic"
     cd "$WORK/$2"
     if command -v zip >/dev/null; then
-        zip -q -r "$DEPLOY/Throne-$TAG-$2.zip" Throne
+        zip -q -r "$DEPLOY/Thronic-$TAG-$2.zip" Thronic
     else
         # Windows runners ship 7-Zip but not Info-ZIP.
-        7z a -tzip -mx=5 -bd -bso0 "$DEPLOY/Throne-$TAG-$2.zip" Throne
+        7z a -tzip -mx=5 -bd -bso0 "$DEPLOY/Thronic-$TAG-$2.zip" Thronic
     fi
 }
 
 zip_app() {
-    mkdir -p "$WORK/$2/Throne"
-    mv "$DEPLOY/$1/Throne.app" "$WORK/$2/Throne/"
+    mkdir -p "$WORK/$2/Thronic"
+    mv "$DEPLOY/$1/Thronic.app" "$WORK/$2/Thronic/"
     cd "$WORK/$2"
-    zip -q --symlinks -r "$DEPLOY/Throne-$TAG-$2.zip" Throne
+    zip -q --symlinks -r "$DEPLOY/Thronic-$TAG-$2.zip" Thronic
 }
 
 zip_debug() {
@@ -98,8 +98,8 @@ windows)
     ;;
 linux-amd64 | linux-arm64)
     arch="${TARGET#linux-}"
-    untar "linux-$arch*" --exclude=Throne.debug
-    # The zip and both package variants carry thronectl next to Throne; the packages link it into /usr/bin.
+    untar "linux-$arch*" --exclude=Thronic.debug
+    # The zip and both package variants carry thronectl next to Thronic; the packages link it into /usr/bin.
     for dir in "linux-$arch" "linux-$arch-system-qt"; do
         install -m 0755 "${THRONECTL:?set THRONECTL to a linux/$arch thronectl}" "$DEPLOY/$dir/thronectl"
     done
@@ -112,7 +112,7 @@ linux-amd64 | linux-arm64)
     )
     ;;
 macos)
-    untar 'darwin*' --exclude=Throne.dSYM
+    untar 'darwin*' --exclude=Thronic.dSYM
     TASKS=(
         "zip-macos-arm64 zip_app darwin-arm64 macos-arm64"
         "zip-macos-amd64 zip_app darwin-amd64 macos-amd64"
@@ -120,20 +120,20 @@ macos)
     )
     ;;
 debug)
-    untar linux-amd64 --wildcards '*/Throne.debug'
-    untar linux-arm64 --wildcards '*/Throne.debug'
-    untar 'windows*' --wildcards '*/Throne.pdb'
-    untar 'darwin*' --wildcards '*/Throne.dSYM/*'
+    untar linux-amd64 --wildcards '*/Thronic.debug'
+    untar linux-arm64 --wildcards '*/Thronic.debug'
+    untar 'windows*' --wildcards '*/Thronic.pdb'
+    untar 'darwin*' --wildcards '*/Thronic.dSYM/*'
     cd "$DEPLOY"
     mkdir -p debug
-    mv linux-amd64/Throne.debug "debug/Throne-$TAG-linux-amd64.debug"
-    mv linux-arm64/Throne.debug "debug/Throne-$TAG-linux-arm64.debug"
+    mv linux-amd64/Thronic.debug "debug/Thronic-$TAG-linux-amd64.debug"
+    mv linux-arm64/Thronic.debug "debug/Thronic-$TAG-linux-arm64.debug"
     for dir in windows-amd64 windows-arm64 windowslegacy-386 windowslegacy-amd64; do
-        mv "$dir/Throne.pdb" "debug/Throne-$TAG-$dir.pdb"
+        mv "$dir/Thronic.pdb" "debug/Thronic-$TAG-$dir.pdb"
     done
-    mv darwin-arm64/Throne.dSYM "debug/Throne-$TAG-macos-arm64.dSYM"
-    mv darwin-amd64/Throne.dSYM "debug/Throne-$TAG-macos-amd64.dSYM"
-    mv darwinlegacy-amd64/Throne.dSYM "debug/Throne-$TAG-macoslegacy-amd64.dSYM"
+    mv darwin-arm64/Thronic.dSYM "debug/Thronic-$TAG-macos-arm64.dSYM"
+    mv darwin-amd64/Thronic.dSYM "debug/Thronic-$TAG-macos-amd64.dSYM"
+    mv darwinlegacy-amd64/Thronic.dSYM "debug/Thronic-$TAG-macoslegacy-amd64.dSYM"
     TASKS=("debug-symbols zip_debug")
     ;;
 *)

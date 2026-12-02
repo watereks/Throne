@@ -213,7 +213,7 @@ namespace RouteUpdate {
             return profile;
         }
 
-        std::shared_ptr<Configs::RouteProfile> fromThroneShare(const QString& text, int* imported, int* dropped, QString* error) {
+        std::shared_ptr<Configs::RouteProfile> fromThronicShare(const QString& text, int* imported, int* dropped, QString* error) {
             QString fatal, warn;
             bool wasOldArray = false;
             auto profile = Configs::RouteProfile::FromShareInput(text, &fatal, &warn, &wasOldArray, false);
@@ -245,7 +245,7 @@ namespace RouteUpdate {
 
         std::shared_ptr<Configs::RouteProfile> parseSubscriptionRoute(QString text, int* imported, int* dropped, QString* error) {
             if (text.isEmpty() || text.compare(QLatin1String("off"), Qt::CaseInsensitive) == 0) return nullptr;
-            if (text.startsWith(QLatin1String("throne://route/"), Qt::CaseInsensitive)) return fromThroneShare(text, imported, dropped, error);
+            if (text.startsWith(QLatin1String("thronic://route/"), Qt::CaseInsensitive)) return fromThronicShare(text, imported, dropped, error);
 
             static const QLatin1String kRouting("://routing/");
             if (const auto marker = text.indexOf(kRouting, 0, Qt::CaseInsensitive); marker >= 0) {

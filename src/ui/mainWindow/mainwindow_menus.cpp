@@ -30,7 +30,7 @@ namespace {
         return ImportTargetRefusalText(error);
     }
 
-    // Empty when no message is due: Throne is exiting.
+    // Empty when no message is due: Thronic is exiting.
     QString warpRefusalText(const Engine::ServiceError &refusal) {
         if (refusal.code == QLatin1String("exiting")) return {};
         return refusal.code == QLatin1String("editing")

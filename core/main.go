@@ -15,18 +15,18 @@ import (
 
 	"github.com/xtls/xray-core/core"
 
-	"ThroneCore/internal/boxmain"
-	"ThroneCore/internal/capcheck"
-	"ThroneCore/internal/elevation"
-	"ThroneCore/internal/guard"
-	"ThroneCore/internal/ipc"
-	"ThroneCore/internal/parentcheck"
-	"ThroneCore/internal/rpc"
-	"ThroneCore/internal/sysdns"
+	"ThronicCore/internal/boxmain"
+	"ThronicCore/internal/capcheck"
+	"ThronicCore/internal/elevation"
+	"ThronicCore/internal/guard"
+	"ThronicCore/internal/ipc"
+	"ThronicCore/internal/parentcheck"
+	"ThronicCore/internal/rpc"
+	"ThronicCore/internal/sysdns"
 
 	C "github.com/sagernet/sing-box/constant"
 
-	_ "ThroneCore/internal/distro/all"
+	_ "ThronicCore/internal/distro/all"
 )
 
 const (
@@ -74,7 +74,7 @@ func watchMemory() {
 
 func writeHeapProfile() (string, error) {
 	// Core runs privileged: a guessable clock-derived name lets a planted symlink turn this into a root-owned write anywhere.
-	f, err := os.CreateTemp("", "throne-core-heap-*.pprof")
+	f, err := os.CreateTemp("", "thronic-core-heap-*.pprof")
 	if err != nil {
 		return "", err
 	}
@@ -114,13 +114,13 @@ func releaseOnSignal() {
 	log.Fatalln("received", received)
 }
 
-// attached is set in the elevated child of a Windows stub, which already holds Throne's pipe and has no parentcheck parent.
+// attached is set in the elevated child of a Windows stub, which already holds Thronic's pipe and has no parentcheck parent.
 func RunCore(attached *elevation.Attached) {
-	socketName := os.Getenv("THRONE_CORE_SOCKET")
+	socketName := os.Getenv("THRONIC_CORE_SOCKET")
 	if socketName == "" {
-		log.Fatal("THRONE_CORE_SOCKET not set")
+		log.Fatal("THRONIC_CORE_SOCKET not set")
 	}
-	debug := os.Getenv("THRONE_CORE_DEBUG") == "1"
+	debug := os.Getenv("THRONIC_CORE_DEBUG") == "1"
 
 	if attached == nil {
 		parentcheck.CheckParentProcess()
@@ -160,7 +160,7 @@ func RunCore(attached *elevation.Attached) {
 		}
 	}
 
-	fmt.Println("Core Has Successfully Connected to Throne!")
+	fmt.Println("Core Has Successfully Connected to Thronic!")
 	rpc.Serve(conn, debug)
 	sysdns.Release()
 	log.Fatal("IPC connection dropped, exiting")

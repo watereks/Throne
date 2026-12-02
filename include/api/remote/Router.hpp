@@ -157,7 +157,7 @@ namespace RemoteApi {
         static Response notFound(const QString &message);
         static Response noProfiles();
         static Response forbidden();
-        // what: "Throne's settings window", "this group", ...
+        // what: "Thronic's settings window", "this group", ...
         static Response editing(const QString &what);
         static Response serviceError(const Engine::ServiceError &error);
         static QJsonObject updateResultJson(const Subscription::UpdateOutcome &outcome);
@@ -216,7 +216,7 @@ namespace RemoteApi {
         // Catches writes made straight to the repos, as the window's are; groups and settings count only when their API view changed.
         void pollRepos();
         void pollLogs();
-        // Once Throne exits, the transport has closed every connection: drops the held feeds and their timers.
+        // Once Thronic exits, the transport has closed every connection: drops the held feeds and their timers.
         bool releaseFeedsOnExit();
 
         Engine::EngineControl *engine_;

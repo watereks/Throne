@@ -750,8 +750,8 @@ How to update?</source>
         <translation>دانلود متوقف شد: به مدت %1 ثانیه داده‌ای دریافت نشد.</translation>
     </message>
     <message>
-        <source>Throne needs at least one group.</source>
-        <translation>Throne دست‌کم به یک گروه نیاز دارد.</translation>
+        <source>Thronic needs at least one group.</source>
+        <translation>Thronic دست‌کم به یک گروه نیاز دارد.</translation>
     </message>
     <message>
         <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
@@ -886,12 +886,12 @@ How to update?</source>
         <translation>شناخته‌شده به‌عنوان %1</translation>
     </message>
     <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which Throne also generates for another Xray profile; rename it in the custom config</source>
-        <translation>پیکربندی سفارشی Xray از برچسب «%1» استفاده می‌کند که Throne آن را برای یک نمایهٔ Xray دیگر هم می‌سازد؛ نام آن را در پیکربندی سفارشی تغییر دهید</translation>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which Thronic also generates for another Xray profile; rename it in the custom config</source>
+        <translation>پیکربندی سفارشی Xray از برچسب «%1» استفاده می‌کند که Thronic آن را برای یک نمایهٔ Xray دیگر هم می‌سازد؛ نام آن را در پیکربندی سفارشی تغییر دهید</translation>
     </message>
     <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که Throne آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Thronic generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>انتخابگر «%1» در پیکربندی سفارشی Xray با «%2» هم تطبیق دارد که Thronic آن را برای یک نمایهٔ Xray دیگر می‌سازد؛ انتخابگر را در پیکربندی سفارشی دقیق‌تر کنید</translation>
     </message>
     <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
@@ -918,8 +918,8 @@ How to update?</source>
         <translation>دو مورد از این تنظیمات از یک پورت استفاده می‌کنند. پورت دیگری انتخاب کنید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <source>Throne is shutting down, so the settings were not saved.</source>
-        <translation>Throne در حال بسته شدن است، بنابراین تنظیمات ذخیره نشد.</translation>
+        <source>Thronic is shutting down, so the settings were not saved.</source>
+        <translation>Thronic در حال بسته شدن است، بنابراین تنظیمات ذخیره نشد.</translation>
     </message>
     <message>
         <source>the routing profiles are open for editing</source>
@@ -940,26 +940,26 @@ How to update?</source>
     <message>
         <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
 
-Windows then ignores the adapter binding that keeps Throne&apos;s own connections out of the Tun, so they loop back into it and fail.
+Windows then ignores the adapter binding that keeps Thronic&apos;s own connections out of the Tun, so they loop back into it and fail.
 
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+To fix this, share the hotspot from the thronic-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
         <translation>فورواردینگ IPv4 برای آداپتور شبکهٔ «%1» روشن است، معمولاً چون هات‌اسپات موبایل یا اشتراک‌گذاری اتصال اینترنت (ICS) آن را به اشتراک گذاشته است.
 
-در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود Throne را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
+در این حالت ویندوز بایند شدن به آداپتور را که اتصال‌های خود Thronic را بیرون از Tun نگه می‌دارد نادیده می‌گیرد، پس این اتصال‌ها دوباره وارد Tun می‌شوند و شکست می‌خورند.
 
-برای رفع این مشکل، هات‌اسپات را به‌جای «%1» از آداپتور throne-tun به اشتراک بگذارید (Settings &gt; Mobile hotspot &gt; Share my internet connection from)، یا هنگام استفاده از حالت Tun هات‌اسپات را خاموش کنید.</translation>
+برای رفع این مشکل، هات‌اسپات را به‌جای «%1» از آداپتور thronic-tun به اشتراک بگذارید (Settings &gt; Mobile hotspot &gt; Share my internet connection from)، یا هنگام استفاده از حالت Tun هات‌اسپات را خاموش کنید.</translation>
     </message>
     <message>
         <source>System DNS not restored</source>
         <translation>DNS سیستم بازگردانده نشد</translation>
     </message>
     <message>
-        <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+        <source>After Tun stopped, Thronic could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
 
-Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-        <translation>پس از توقف Tun، Throne نتوانست سرورهای DNS این سرویس‌های شبکه را بازگرداند: %1. تا زمان بازگردانی، ممکن است وب‌سایت‌ها باز نشوند.
+Thronic keeps retrying in the background, and restarting Thronic retries as well.</source>
+        <translation>پس از توقف Tun، Thronic نتوانست سرورهای DNS این سرویس‌های شبکه را بازگرداند: %1. تا زمان بازگردانی، ممکن است وب‌سایت‌ها باز نشوند.
 
-Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌اندازی دوباره Throne هم دوباره تلاش می‌کند.</translation>
+Thronic در پس‌زمینه دوباره تلاش می‌کند و راه‌اندازی دوباره Thronic هم دوباره تلاش می‌کند.</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -1045,8 +1045,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
 <context>
     <name>DialogAbout</name>
     <message>
-        <source>About Throne</source>
-        <translation>درباره Throne</translation>
+        <source>About Thronic</source>
+        <translation>درباره Thronic</translation>
     </message>
     <message>
         <source>Version:</source>
@@ -1057,8 +1057,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>ابزار متن‌باز و چندسکویی مدیریت پروکسی برای دسکتاپ که به‌عنوان جانشین Nekoray توسعه یافته است.</translation>
     </message>
     <message>
-        <source>Support Throne</source>
-        <translation>حمایت از Throne</translation>
+        <source>Support Thronic</source>
+        <translation>حمایت از Thronic</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -1076,8 +1076,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>به‌روزرسانی</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>نسخه %1 از Throne در دسترس است، نسخه فعلی شما %2 است.</translation>
+        <source>Thronic %1 is available, you are using %2.</source>
+        <translation>نسخه %1 از Thronic در دسترس است، نسخه فعلی شما %2 است.</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -1377,8 +1377,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>عمومی</translation>
     </message>
     <message>
-        <source>Ignore TLS errors in Throne&apos;s own requests</source>
-        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود Throne</translation>
+        <source>Ignore TLS errors in Thronic&apos;s own requests</source>
+        <translation>نادیده گرفتن خطاهای TLS در درخواست‌های خود Thronic</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1425,8 +1425,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>راه‌اندازی مجدد پروکسی هنگام خاموش شدن پروکسی سیستم</translation>
     </message>
     <message>
-        <source>Send Throne&apos;s own requests through the proxy</source>
-        <translation>ارسال درخواست‌های خود Throne از طریق پروکسی</translation>
+        <source>Send Thronic&apos;s own requests through the proxy</source>
+        <translation>ارسال درخواست‌های خود Thronic از طریق پروکسی</translation>
     </message>
     <message>
         <source>Speed Test</source>
@@ -1441,8 +1441,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
         <translation>اشتراک‌ها</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
+        <source>Thronic API</source>
+        <translation>Thronic API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -4381,7 +4381,7 @@ Error: %1</source>
         <translation>ناتوانی در ضبط صفحه</translation>
     </message>
     <message>
-        <source>Please run Throne as admin</source>
+        <source>Please run Thronic as admin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4433,8 +4433,8 @@ Error: %1</source>
         <translation>فایل‌های داده‌های جغرافیایی در حال دانلود هستند.</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>تا زمانی که یک Throne پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
+        <source>Update is unavailable while a background Thronic (PID %1) runs from this installation; stop it first.</source>
+        <translation>تا زمانی که یک Thronic پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
     </message>
     <message>
         <source>Kill switch is blocking traffic</source>
@@ -4467,14 +4467,14 @@ Error: %1</source>
     <message>
         <source>Tun mode and the kill switch need the core to run with administrator rights.
 
-Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
+Grant them once with a Windows confirmation; Thronic itself keeps running as a standard user.</source>
         <translation>حالت Tun و کیل سوییچ نیاز دارند که هسته با دسترسی مدیر اجرا شود.
 
-یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود Throne همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
+یک بار با تأیید ویندوز این دسترسی را بدهید؛ خود Thronic همچنان به‌عنوان کاربر عادی اجرا می‌شود.</translation>
     </message>
     <message>
-        <source>The update was cancelled, Throne keeps running</source>
-        <translation>به‌روزرسانی لغو شد، Throne به کار خود ادامه می‌دهد</translation>
+        <source>The update was cancelled, Thronic keeps running</source>
+        <translation>به‌روزرسانی لغو شد، Thronic به کار خود ادامه می‌دهد</translation>
     </message>
     <message>
         <source>Service check</source>
@@ -4503,14 +4503,14 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>The core did not get administrator rights, although they were granted. The log shows why.
 
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
+Restart Thronic as administrator to use Tun mode and the kill switch.</source>
         <translation>هسته با وجود اعطای دسترسی، با دسترسی مدیر اجرا نشد. علت در گزارش آمده است.
 
-برای استفاده از حالت Tun و کیل سوییچ، Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
+برای استفاده از حالت Tun و کیل سوییچ، Thronic را با دسترسی مدیر دوباره اجرا کنید.</translation>
     </message>
     <message>
-        <source>Throne can restart as administrator instead.</source>
-        <translation>به‌جای آن می‌توانید Throne را با دسترسی مدیر دوباره اجرا کنید.</translation>
+        <source>Thronic can restart as administrator instead.</source>
+        <translation>به‌جای آن می‌توانید Thronic را با دسترسی مدیر دوباره اجرا کنید.</translation>
     </message>
     <message>
         <source>Restart as administrator</source>
@@ -5430,8 +5430,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>URL</translation>
     </message>
     <message>
-        <source>https://... (throne://route link, base64, or JSON)</source>
-        <translation>https://... (پیوند throne://route، base64 یا JSON)</translation>
+        <source>https://... (thronic://route link, base64, or JSON)</source>
+        <translation>https://... (پیوند thronic://route، base64 یا JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>
@@ -6021,8 +6021,8 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>Engine::CoreSupervisor</name>
     <message>
-        <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>Throne نتوانست کانال محلی‌ای را که هسته به آن وصل می‌شود باز کند (%1)، بنابراین هیچ نمایه‌ای نمی‌تواند شروع شود.</translation>
+        <source>Thronic could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>Thronic نتوانست کانال محلی‌ای را که هسته به آن وصل می‌شود باز کند (%1)، بنابراین هیچ نمایه‌ای نمی‌تواند شروع شود.</translation>
     </message>
     <message>
         <source>Core unavailable</source>
@@ -6216,8 +6216,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>فهرست IP ریزالورها به نصب دیگری تعلق دارد، بنابراین وارد نشد.</translation>
     </message>
     <message>
-        <source>Throne does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
-        <translation>Throne از روش انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp یا xdrive استفاده کنید.</translation>
+        <source>Thronic does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>Thronic از روش انتقال Xray «%1» پشتیبانی نمی‌کند. از raw، xhttp، ws، httpupgrade، grpc، kcp یا xdrive استفاده کنید.</translation>
     </message>
     <message>
         <source>Must be at least the MTU (%1).</source>
@@ -6567,19 +6567,19 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>Throne is running in the background</source>
-        <translation>Throne در پس‌زمینه در حال اجراست</translation>
+        <source>Thronic is running in the background</source>
+        <translation>Thronic در پس‌زمینه در حال اجراست</translation>
     </message>
     <message>
-        <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>یک Throne پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background Thronic (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
+        <translation>یک Thronic پس‌زمینه (PID %1) روی این رایانه در حال اجراست (پوشه داده: %2). تا زمانی که اجرا می‌شود، حالت Tun در اینجا در دسترس نیست؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
     </message>
 </context>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>حالت Tun روی این رایانه در اختیار یک Throne پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
+        <source>A background Thronic (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
+        <translation>حالت Tun روی این رایانه در اختیار یک Thronic پس‌زمینه (PID %1) است؛ آن را متوقف کنید یا از thronectl استفاده کنید.</translation>
     </message>
 </context>
 <context>
@@ -6589,8 +6589,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>کیل سوییچ نیاز دارد هسته با دسترسی مدیر اجرا شود.</translation>
     </message>
     <message>
-        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>Throne به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
+        <source>Thronic was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>Thronic به‌روزرسانی شد: برای روشن شدن دوباره‌ی کیل سوییچ، دسترسی مدیر را دوباره به هسته بدهید.</translation>
     </message>
 </context>
 <context>
@@ -6616,16 +6616,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>برنامهٔ کمکی با آرگومان‌های نامعتبر اجرا شد.</translation>
     </message>
     <message>
-        <source>Could not copy ThroneCore into its protected folder.</source>
-        <translation>کپی ThroneCore در پوشهٔ محافظت‌شده ممکن نشد.</translation>
+        <source>Could not copy ThronicCore into its protected folder.</source>
+        <translation>کپی ThronicCore در پوشهٔ محافظت‌شده ممکن نشد.</translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts ThroneCore as administrator.</source>
-        <translation>ثبت وظیفهٔ زمان‌بندی‌شده‌ای که ThroneCore را با دسترسی مدیر اجرا می‌کند ممکن نشد.</translation>
+        <source>Could not register the scheduled task that starts ThronicCore as administrator.</source>
+        <translation>ثبت وظیفهٔ زمان‌بندی‌شده‌ای که ThronicCore را با دسترسی مدیر اجرا می‌کند ممکن نشد.</translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of ThroneCore.</source>
-        <translation>حذف وظیفهٔ زمان‌بندی‌شده یا نسخهٔ محافظت‌شدهٔ ThroneCore ممکن نشد.</translation>
+        <source>Could not remove the scheduled task or the protected copy of ThronicCore.</source>
+        <translation>حذف وظیفهٔ زمان‌بندی‌شده یا نسخهٔ محافظت‌شدهٔ ThronicCore ممکن نشد.</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>
@@ -6927,8 +6927,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>مسدود کردن</translation>
     </message>
     <message>
-        <source>Block the rest (Throne)</source>
-        <translation>مسدود کردن بقیه (Throne)</translation>
+        <source>Block the rest (Thronic)</source>
+        <translation>مسدود کردن بقیه (Thronic)</translation>
     </message>
     <message>
         <source>Built with %1</source>
@@ -6951,12 +6951,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پیکربندی ساخته نشد: %1</translation>
     </message>
     <message>
-        <source>DNS hijack (Throne)</source>
-        <translation>ربایش DNS (Throne)</translation>
+        <source>DNS hijack (Thronic)</source>
+        <translation>ربایش DNS (Thronic)</translation>
     </message>
     <message>
-        <source>DNS inbound guard (Throne)</source>
-        <translation>محافظ ورودی DNS (Throne)</translation>
+        <source>DNS inbound guard (Thronic)</source>
+        <translation>محافظ ورودی DNS (Thronic)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -6979,8 +6979,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>دامنه</translation>
     </message>
     <message>
-        <source>Domain resolve (Throne)</source>
-        <translation>حل دامنه (Throne)</translation>
+        <source>Domain resolve (Thronic)</source>
+        <translation>حل دامنه (Thronic)</translation>
     </message>
     <message>
         <source>Domain: %1</source>
@@ -6999,8 +6999,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>خطا: %1</translation>
     </message>
     <message>
-        <source>Extra Core goes direct (Throne)</source>
-        <translation>اتصال مستقیم هستهٔ اضافی (Throne)</translation>
+        <source>Extra Core goes direct (Thronic)</source>
+        <translation>اتصال مستقیم هستهٔ اضافی (Thronic)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -7039,8 +7039,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>کپی پل L3 از %1</translation>
     </message>
     <message>
-        <source>L3 bridge direct (Throne)</source>
-        <translation>اتصال مستقیم پل L3 (Throne)</translation>
+        <source>L3 bridge direct (Thronic)</source>
+        <translation>اتصال مستقیم پل L3 (Thronic)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -7131,16 +7131,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>پویش</translation>
     </message>
     <message>
-        <source>Sniff (Throne)</source>
-        <translation>پویش (Throne)</translation>
+        <source>Sniff (Thronic)</source>
+        <translation>پویش (Thronic)</translation>
     </message>
     <message>
         <source>Sniffed protocol</source>
         <translation>پروتکل پویش‌شده</translation>
     </message>
     <message>
-        <source>System DNS (Throne)</source>
-        <translation>DNS سیستم (Throne)</translation>
+        <source>System DNS (Thronic)</source>
+        <translation>DNS سیستم (Thronic)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -7171,8 +7171,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>تست ناموفق بود: %1</translation>
     </message>
     <message>
-        <source>Tunnel gate (Throne)</source>
-        <translation>دروازهٔ تونل (Throne)</translation>
+        <source>Tunnel gate (Thronic)</source>
+        <translation>دروازهٔ تونل (Thronic)</translation>
     </message>
     <message>
         <source>Unknown outbound</source>
@@ -7183,8 +7183,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>آنچه قانون پویش در نخستین بسته‌های اتصال پیدا می‌کند.</translation>
     </message>
     <message>
-        <source>Xray bridge (Throne)</source>
-        <translation>پل Xray (Throne)</translation>
+        <source>Xray bridge (Thronic)</source>
+        <translation>پل Xray (Thronic)</translation>
     </message>
     <message>
         <source>a protocol</source>

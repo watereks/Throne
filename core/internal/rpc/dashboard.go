@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/invoker"
+	"ThronicCore/gen"
+	"ThronicCore/internal/invoker"
 
 	E "github.com/sagernet/sing/common/exceptions"
 )

@@ -687,7 +687,7 @@ namespace Configs {
 
     QJsonObject RouteProfile::ToShareObject(QString* warnings) {
         QJsonObject root;
-        root["kind"] = "throne-route-profile";
+        root["kind"] = "thronic-route-profile";
         root["v"] = 1;
         root["name"] = name;
         if (const auto active = ActiveDns()) root["dns"] = active->ToJson();
@@ -736,7 +736,7 @@ namespace Configs {
     QString RouteProfile::ToShareLink(QString* warnings) {
         const auto json = QJsonDocument(ToShareObject(warnings)).toJson(QJsonDocument::Compact);
         const auto b64 = json.toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
-        return QStringLiteral("throne://route/") + QString::fromLatin1(b64);
+        return QStringLiteral("thronic://route/") + QString::fromLatin1(b64);
     }
 
     std::shared_ptr<RouteProfile> RouteProfile::FromShareInput(const QString& input, QString* fatalError, QString* warnings, bool* wasOldArray,
@@ -749,7 +749,7 @@ namespace Configs {
             return nullptr;
         }
 
-        if (text.startsWith("throne://route/", Qt::CaseInsensitive)) {
+        if (text.startsWith("thronic://route/", Qt::CaseInsensitive)) {
             const QUrl u(text);
             if (!u.isValid()) {
                 fatalError->append("Deep link is invalid");
@@ -769,13 +769,13 @@ namespace Configs {
                 doc = QJsonDocument::fromJson(QByteArray::fromBase64(text.toUtf8()));
         }
         if (doc.isNull()) {
-            fatalError->append("Input is not valid JSON, base64, or a Throne route link");
+            fatalError->append("Input is not valid JSON, base64, or a Thronic route link");
             return nullptr;
         }
 
         if (doc.isObject()) {
             const QJsonObject root = doc.object();
-            if (root.value("kind").toString() != QStringLiteral("throne-route-profile")) {
+            if (root.value("kind").toString() != QStringLiteral("thronic-route-profile")) {
                 fatalError->append("Unrecognized route object");
                 return nullptr;
             }
@@ -854,7 +854,7 @@ namespace Configs {
     QList<std::shared_ptr<RouteProfile>> RouteProfile::FromRemoteRoutesLink(const QString& input, bool* wasRemoteRouteLink, QString* error) {
         if (wasRemoteRouteLink) *wasRemoteRouteLink = false;
         const QString text = input.trimmed();
-        if (!text.startsWith("throne://remoteroute/", Qt::CaseInsensitive)) return {};
+        if (!text.startsWith("thronic://remoteroute/", Qt::CaseInsensitive)) return {};
         if (wasRemoteRouteLink) *wasRemoteRouteLink = true;
 
         const QUrl u(text);
@@ -900,7 +900,7 @@ namespace Configs {
             QJsonObject obj;
             obj["action"] = "reject";
             QJsonArray jarray;
-            jarray.append("throne-adblocksingbox");
+            jarray.append("thronic-adblocksingbox");
             obj["rule_set"] = jarray;
             return obj;
         };

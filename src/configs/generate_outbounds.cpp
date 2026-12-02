@@ -569,7 +569,7 @@ namespace Configs {
                 ctx.outbounds.append(QJsonObject{
                 {"type", "bridge"},
                 {"tag", tags::l3Direct},
-                {"bridge_name", "throne-br"}
+                {"bridge_name", "thronic-br"}
                 });
             }
 

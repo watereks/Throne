@@ -133,7 +133,7 @@ namespace Configs {
             return changed;
         }
 
-        // dialerProxy names an outbound of the source config, and domainStrategy would outrank ThroneWiring's resolver; Xray folds case.
+        // dialerProxy names an outbound of the source config, and domainStrategy would outrank ThronicWiring's resolver; Xray folds case.
         bool xrayStreamStripDialerKeys(QJsonObject& sockopt)
         {
             bool removed = xrayStreamRemoveNamed(sockopt, QStringLiteral("dialerProxy"));
@@ -2310,7 +2310,7 @@ namespace Configs {
     }
 
     BuildResult xrayStreamSetting::Build(const QString& owner) {
-        // Default-NIC binding and domain resolution are wired on at instance creation (ThroneWiring), not here.
+        // Default-NIC binding and domain resolution are wired on at instance creation (ThronicWiring), not here.
         auto object = ExportToJson();
         object.remove(QStringLiteral("xdnsResolvers"));
         object.remove(QStringLiteral("xdnsResolverList"));
@@ -2333,7 +2333,7 @@ namespace Configs {
         {
             const auto t = network.trimmed();
             if (t.isEmpty() || XrayNetworks.contains(NormalizeXrayNetwork(t))) return {};
-            return QCoreApplication::translate("Validation", "Throne does not support the Xray transport \"%1\". Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.").arg(t);
+            return QCoreApplication::translate("Validation", "Thronic does not support the Xray transport \"%1\". Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.").arg(t);
         }
 
         QString XraySecurity(const QString& security)

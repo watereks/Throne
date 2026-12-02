@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(Throne VERSION 0.1)
+project(Thronic VERSION 0.1)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
@@ -553,7 +553,7 @@ set(PROJECT_SOURCES
         src/ui/setting/dialog_rule_tester.cpp
         include/ui/setting/dialog_rule_tester.h
 
-        res/Throne.qrc
+        res/Thronic.qrc
         ${QV2RAY_RC}
         res/darkstyle.qrc
         res/theme/feiyangqingyun/qss.qrc
@@ -877,51 +877,51 @@ list(APPEND PROJECT_SOURCES ${ENGINE_SOURCES})
 list(APPEND PROJECT_SOURCES ${PLATFORM_HEADLESS_SOURCES})
 
 # Qt exe
-qt_add_executable(Throne
+qt_add_executable(Thronic
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
 )
 
-option(THRONE_ENGINE_LINT "Check the engine/UI boundary on every build" ON)
-if (THRONE_ENGINE_LINT)
+option(THRONIC_ENGINE_LINT "Check the engine/UI boundary on every build" ON)
+if (THRONIC_ENGINE_LINT)
     add_custom_target(engine_boundary
             COMMAND ${CMAKE_COMMAND} -DROOT=${CMAKE_SOURCE_DIR} -P ${CMAKE_SOURCE_DIR}/cmake/EngineBoundary.cmake
             COMMENT "Checking the engine/UI boundary"
             VERBATIM)
-    add_dependencies(Throne engine_boundary)
+    add_dependencies(Thronic engine_boundary)
 endif ()
 
 # Target
 
-set_property(TARGET Throne PROPERTY AUTOUIC ON)
-set_property(TARGET Throne PROPERTY AUTOMOC ON)
-set_property(TARGET Throne PROPERTY AUTORCC ON)
+set_property(TARGET Thronic PROPERTY AUTOUIC ON)
+set_property(TARGET Thronic PROPERTY AUTOMOC ON)
+set_property(TARGET Thronic PROPERTY AUTORCC ON)
 
 
 # Target Source macOS
 
-set(MACOSX_ICON ${CMAKE_SOURCE_DIR}/res/Throne.icns)
+set(MACOSX_ICON ${CMAKE_SOURCE_DIR}/res/Thronic.icns)
 if (APPLE)
-    target_sources(Throne PRIVATE ${MACOSX_ICON})
+    target_sources(Thronic PRIVATE ${MACOSX_ICON})
 endif ()
 
-set_target_properties(Throne PROPERTIES
-        MACOSX_BUNDLE_ICON_FILE "Throne.icns"
+set_target_properties(Thronic PROPERTIES
+        MACOSX_BUNDLE_ICON_FILE "Thronic.icns"
         RESOURCE ${MACOSX_ICON}
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/res/MacOSXBundleInfo.plist
-        MACOSX_BUNDLE_GUI_IDENTIFIER moe.Throne.macosx
+        MACOSX_BUNDLE_GUI_IDENTIFIER moe.Thronic.macosx
         MACOSX_BUNDLE TRUE
         WIN32_EXECUTABLE TRUE
 )
 
 if (WIN32 AND MSVC)
-    set_target_properties(Throne PROPERTIES UNITY_BUILD ON)
+    set_target_properties(Thronic PROPERTIES UNITY_BUILD ON)
 endif ()
 set_property(SOURCE "3rdparty/SQLiteCpp/src/sqlite3.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 set_property(SOURCE "3rdparty/monocypher/monocypher.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 
 # Verified to link. OMIT_VIRTUALTABLE/VIEW/ANALYZE/CTE/WINDOWFUNC/DECLTYPE all break this build.
-target_compile_definitions(Throne PRIVATE
+target_compile_definitions(Thronic PRIVATE
         SQLITE_DQS=0
         SQLITE_DEFAULT_MEMSTATUS=0
         SQLITE_DEFAULT_WAL_SYNCHRONOUS=1
@@ -954,20 +954,20 @@ set(LUPDATE_OPTIONS
 )
 # lupdate sees only the target's include paths; without the repo root it cannot resolve EngineTr.h, and files the
 # MainWindowTr::tr strings under a MainWindowTr context instead of MainWindow.
-target_include_directories(Throne PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-qt_add_lupdate(Throne TS_FILES ${TS_FILES} OPTIONS ${LUPDATE_OPTIONS})
-qt_add_lrelease(Throne TS_FILES ${TS_FILES} QM_FILES_OUTPUT_VARIABLE QM_FILES)
+target_include_directories(Thronic PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+qt_add_lupdate(Thronic TS_FILES ${TS_FILES} OPTIONS ${LUPDATE_OPTIONS})
+qt_add_lrelease(Thronic TS_FILES ${TS_FILES} QM_FILES_OUTPUT_VARIABLE QM_FILES)
 
 configure_file(res/translations/translations.qrc ${CMAKE_BINARY_DIR} COPYONLY)
-target_sources(Throne PRIVATE ${CMAKE_BINARY_DIR}/translations.qrc)
+target_sources(Thronic PRIVATE ${CMAKE_BINARY_DIR}/translations.qrc)
 
 # Target Link
 
-target_link_libraries(Throne PRIVATE
+target_link_libraries(Thronic PRIVATE
         Qt6::Widgets Qt6::Network ${QT_DBUS_LIBRARY}
         Threads::Threads
         ${NKR_EXTERNAL_TARGETS}
         ${PLATFORM_LIBRARIES}
 )
 
-qt_finalize_executable(Throne)
+qt_finalize_executable(Thronic)

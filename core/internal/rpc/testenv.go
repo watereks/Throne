@@ -5,9 +5,9 @@ import (
 	"log"
 	"time"
 
-	"ThroneCore/internal/boxmain"
-	"ThroneCore/internal/probe"
-	"ThroneCore/internal/testenv"
+	"ThronicCore/internal/boxmain"
+	"ThronicCore/internal/probe"
+	"ThronicCore/internal/testenv"
 
 	C "github.com/sagernet/sing-box/constant"
 	"github.com/sagernet/sing-box/option"

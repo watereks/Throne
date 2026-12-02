@@ -420,9 +420,9 @@ namespace Subscription {
                 return parserWarning(QCoreApplication::translate("Validation", "A VLESS profile cannot store this setting, so it was ignored. Such an outbound is kept as written only when nothing else in it needs fixing."), key.path);
             }
             if (key.protects) {
-                return parserError(QCoreApplication::translate("Validation", "Rename this key to \"%1\": Throne reads only that spelling, and dropping its value would weaken the connection's security.").arg(key.spelling), key.path);
+                return parserError(QCoreApplication::translate("Validation", "Rename this key to \"%1\": Thronic reads only that spelling, and dropping its value would weaken the connection's security.").arg(key.spelling), key.path);
             }
-            return parserWarning(QCoreApplication::translate("Validation", "Rename this key to \"%1\": Throne reads only that spelling, so its value was ignored.").arg(key.spelling), key.path);
+            return parserWarning(QCoreApplication::translate("Validation", "Rename this key to \"%1\": Thronic reads only that spelling, so its value was ignored.").arg(key.spelling), key.path);
         }
 
         // Values the typed parse fixes without a note; a verbatim copy would hand Xray the originals, which it refuses.
@@ -780,7 +780,7 @@ namespace Subscription {
             void openVpnFile(std::string_view text, const QString &fallbackName);
             void openConnectProfile(std::string_view text, const QString &fallbackName);
             void link(std::string_view line, int depth, const QString &overrideName);
-            void jsonLink(const QString &str, bool throneAdd);
+            void jsonLink(const QString &str, bool thronicAdd);
             void vpnLink(const QString &str, int depth);
         };
 
@@ -938,7 +938,7 @@ namespace Subscription {
                     if (!c.isObject()) continue;
                     auto cfg = c.toObject();
                     if (!cfg.contains("outbounds")) continue;
-                    // Throne injects its own bridge inbound; the bundled ones only risk port-bind conflicts.
+                    // Thronic injects its own bridge inbound; the bundled ones only risk port-bind conflicts.
                     // Their rules (often the only way into a balancer) must keep matching, now via the bridge.
                     Configs::RouteXrayListenerRulesViaBridge(cfg);
                     cfg.remove("inbounds");
@@ -1199,7 +1199,7 @@ namespace Subscription {
                 jsonLink(toQString(line), false);
                 return;
             }
-            if (scan::startsWithNoCase(line, "throne://add/")) {
+            if (scan::startsWithNoCase(line, "thronic://add/")) {
                 jsonLink(toQString(line), true);
                 return;
             }
@@ -1239,11 +1239,11 @@ namespace Subscription {
             accept(ent, parsed, std::move(issues), [&] { return linkSource(str, ent->outbound.get()); });
         }
 
-        void Parser::jsonLink(const QString &str, bool throneAdd) {
+        void Parser::jsonLink(const QString &str, bool thronicAdd) {
             QString type;
             QString name;
             const auto source = [&] {
-                QString label = throneAdd ? QStringLiteral("throne://add/") : QStringLiteral("json://");
+                QString label = thronicAdd ? QStringLiteral("thronic://add/") : QStringLiteral("json://");
                 label += type;
                 if (const auto shown = parserElide(name); !shown.isEmpty()) label += QStringLiteral(" #") + shown;
                 return label;
@@ -1255,10 +1255,10 @@ namespace Subscription {
                 damaged(QCoreApplication::translate("Validation", "The link is damaged: it is not a valid URL."));
                 return;
             }
-            auto dataBytes = throneAdd ? DecodeB64IfValid(link.path().mid(1))
+            auto dataBytes = thronicAdd ? DecodeB64IfValid(link.path().mid(1))
                                        : DecodeB64IfValid(link.fragment().toUtf8(), QByteArray::Base64UrlEncoding);
             // ExportJsonLink emits the url-safe alphabet, which the standard decoder rejects whenever '-' or '_' occurs.
-            if (dataBytes.isEmpty() && throneAdd) dataBytes = DecodeB64IfValid(link.path().mid(1), QByteArray::Base64UrlEncoding);
+            if (dataBytes.isEmpty() && thronicAdd) dataBytes = DecodeB64IfValid(link.path().mid(1), QByteArray::Base64UrlEncoding);
             if (dataBytes.isEmpty()) {
                 damaged(QCoreApplication::translate("Validation", "The link is damaged: its payload is not valid base64."));
                 return;

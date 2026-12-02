@@ -5,9 +5,9 @@ import (
 	"errors"
 	"sync"
 
-	"ThroneCore/internal/boxmain"
-	"ThroneCore/internal/process"
-	"ThroneCore/internal/xray"
+	"ThronicCore/internal/boxmain"
+	"ThronicCore/internal/process"
+	"ThronicCore/internal/xray"
 
 	"github.com/sagernet/sing-box/option"
 	"github.com/xtls/xray-core/core"

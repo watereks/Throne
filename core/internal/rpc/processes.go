@@ -3,8 +3,8 @@ package rpc
 import (
 	"context"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/proclist"
+	"ThronicCore/gen"
+	"ThronicCore/internal/proclist"
 )
 
 func (s *server) ListProcesses(ctx context.Context, _ *gen.EmptyReq) (*gen.ListProcessesResponse, error) {

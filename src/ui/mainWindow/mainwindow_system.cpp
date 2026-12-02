@@ -179,19 +179,19 @@ void MainWindow::on_menu_exit_triggered() {
         if (!launched) {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
-            MW_show_log(tr("Restart as administrator was cancelled, Throne keeps running"));
+            MW_show_log(tr("Restart as administrator was cancelled, Thronic keeps running"));
             return;
         }
         relaunched = true;
     }
     if (reason == ExitReason::RunUpdater && !Windows_IsInAdmin() && !Sys::CoreElevation::InstallDirWritable()) {
-        // This Throne cannot replace its own files: the elevated helper starts the updater once this process has exited.
-        const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/Throne.zip", QCoreApplication::applicationPid());
+        // This Thronic cannot replace its own files: the elevated helper starts the updater once this process has exited.
+        const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/Thronic.zip", QCoreApplication::applicationPid());
         if (code != Sys::CoreElevation::HelperOk) {
             exitController()->setExitInProgress(false);
             exit_reason = ExitReason::None;
             if (code == -1) {
-                MW_show_log(tr("The update was cancelled, Throne keeps running"));
+                MW_show_log(tr("The update was cancelled, Thronic keeps running"));
             } else {
                 MessageBoxWarning(QObject::tr("Update"), Sys::CoreElevation::ResultText(code));
             }
@@ -257,7 +257,7 @@ void MainWindow::show_startstop_menu() {
 
 void MainWindow::confirm_disable_kill_switch() {
     auto *box = new QMessageBox(QMessageBox::Warning, tr("Disable kill switch"),
-                                tr("Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked."),
+                                tr("Turn off the kill switch? Traffic that does not go through Thronic will no longer be blocked."),
                                 QMessageBox::NoButton, this);
     box->setAttribute(Qt::WA_DeleteOnClose);
     auto *disable = box->addButton(tr("Disable kill switch"), QMessageBox::DestructiveRole);
@@ -350,7 +350,7 @@ void MainWindow::OpenDashboard() {
     const auto show = [this, port] {
         Engine::Dashboard::SeedApi();
         // Fragment, not query: browsers never send it to the server.
-        QUrl url(QString("http://127.0.0.1:%1/dashboard/throne.html").arg(port));
+        QUrl url(QString("http://127.0.0.1:%1/dashboard/thronic.html").arg(port));
         url.setFragment(QString("secret=%1&url=127.0.0.1:%2")
                             .arg(QString::fromUtf8(QUrl::toPercentEncoding(Configs::dataManager->settingsRepo->core_box_api_secret)))
                             .arg(port),
@@ -377,7 +377,7 @@ void MainWindow::OpenDashboard() {
             });
             return;
         }
-        const auto archive = QString("throne-dashboard.zip");
+        const auto archive = QString("thronic-dashboard.zip");
         auto error = NetworkRequestHelper::DownloadAsset(dashboardDownloadURL, archive, true);
         if (error.isEmpty()) {
             bool ok = false;
@@ -482,12 +482,12 @@ void MainWindow::CheckUpdate() {
         const bool headlessSameInstall = headless && Sys::HostPresence::SameInstall(*headless, QCoreApplication::applicationDirPath());
         bool allow_updater = !Configs::dataManager->settingsRepo->flag_use_appdata;
 #ifdef Q_OS_WIN
-        // The elevated helper installs into a folder this Throne cannot write.
+        // The elevated helper installs into a folder this Thronic cannot write.
         if (!Sys::CoreElevation::InstallDirWritable() && Sys::CoreElevation::CanGrant()) allow_updater = true;
 #endif
         allow_updater = allow_updater && !headlessSameInstall;
         const auto notice = headlessSameInstall
-            ? tr("Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.").arg(headless->pid)
+            ? tr("Update is unavailable while a background Thronic (PID %1) runs from this installation; stop it first.").arg(headless->pid)
             : QString();
         auto *dialog = new DialogUpdate(release_tag, pre_release, notes, QUrl(release_url), allow_updater, notice, this);
         dialog->setAttribute(Qt::WA_DeleteOnClose);
@@ -501,7 +501,7 @@ void MainWindow::CheckUpdate() {
                 }
                 QString errors;
                 if (!release_download_url.isEmpty()) {
-                    auto res = NetworkRequestHelper::DownloadAsset(release_download_url, "Throne.zip", false, true);
+                    auto res = NetworkRequestHelper::DownloadAsset(release_download_url, "Thronic.zip", false, true);
                     if (!res.isEmpty()) {
                         errors += res;
                     }

@@ -173,8 +173,8 @@ Outbound: %4</source>
         <translation>日志包含访问过的域名和服务器地址。</translation>
     </message>
     <message>
-        <source>Include Throne logs</source>
-        <translation>包含 Throne 日志</translation>
+        <source>Include Thronic logs</source>
+        <translation>包含 Thronic 日志</translation>
     </message>
     <message>
         <source>Start</source>
@@ -197,8 +197,8 @@ Outbound: %4</source>
         <translation>日志</translation>
     </message>
     <message>
-        <source>Saves the Throne log of this session as one file, including the core output shown in the Logs tab.</source>
-        <translation>保存本次会话的 Throne 日志为一个文件，包括在“日志”选项卡中显示的核心输出。</translation>
+        <source>Saves the Thronic log of this session as one file, including the core output shown in the Logs tab.</source>
+        <translation>保存本次会话的 Thronic 日志为一个文件，包括在“日志”选项卡中显示的核心输出。</translation>
     </message>
     <message>
         <source>Saved %1 (%2)</source>
@@ -236,8 +236,8 @@ Outbound: %4</source>
 <context>
     <name>DialogAbout</name>
     <message>
-        <source>About Throne</source>
-        <translation>关于 Throne</translation>
+        <source>About Thronic</source>
+        <translation>关于 Thronic</translation>
     </message>
     <message>
         <source>Version:</source>
@@ -248,8 +248,8 @@ Outbound: %4</source>
         <translation>作为 Nekoray 后继者开发的开源且跨平台的桌面代理管理实用工具。</translation>
     </message>
     <message>
-        <source>Support Throne</source>
-        <translation>支持 Throne</translation>
+        <source>Support Thronic</source>
+        <translation>支持 Thronic</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -536,8 +536,8 @@ Outbound: %4</source>
         <translation>URL 测试超时（毫秒）；多路复用配置档需要更多时间。</translation>
     </message>
     <message>
-        <source>Register throne:// links at startup</source>
-        <translation>启动时注册 throne:// 链接</translation>
+        <source>Register thronic:// links at startup</source>
+        <translation>启动时注册 thronic:// 链接</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registers the handler now, without waiting for the next start.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -552,20 +552,20 @@ Outbound: %4</source>
         <translation>链接和文件</translation>
     </message>
     <message>
-        <source>Make Throne the throne:// link handler at every start.</source>
-        <translation>每次启动时使 Throne 作为 throne:// 链接处理程序。</translation>
+        <source>Make Thronic the thronic:// link handler at every start.</source>
+        <translation>每次启动时使 Thronic 作为 thronic:// 链接处理程序。</translation>
     </message>
     <message>
-        <source>Remove the throne:// handler Throne registered.</source>
-        <translation>移除 Throne 已注册的 throne:// 处理器。</translation>
+        <source>Remove the thronic:// handler Thronic registered.</source>
+        <translation>移除 Thronic 已注册的 thronic:// 处理器。</translation>
     </message>
     <message>
         <source>Uninstall</source>
         <translation>卸载</translation>
     </message>
     <message>
-        <source>Add Throne to Open with for JSON and YAML config files at every start.</source>
-        <translation>每次启动时，添加 Throne 到 JSON 和 YAML 配置文件的“打开方式”。</translation>
+        <source>Add Thronic to Open with for JSON and YAML config files at every start.</source>
+        <translation>每次启动时，添加 Thronic 到 JSON 和 YAML 配置文件的“打开方式”。</translation>
     </message>
     <message>
         <source>Register config files at startup</source>
@@ -576,8 +576,8 @@ Outbound: %4</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;立即注册该关联而无需等待下次启动。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <source>Remove the config file associations Throne added.</source>
-        <translation>删除 Throne 添加的配置文件关联。</translation>
+        <source>Remove the config file associations Thronic added.</source>
+        <translation>删除 Thronic 添加的配置文件关联。</translation>
     </message>
     <message>
         <source>Max log lines</source>
@@ -929,8 +929,8 @@ Outbound: %4</source>
         <translation>安全</translation>
     </message>
     <message>
-        <source>Block all traffic outside Throne while it runs, even with no profile on.</source>
-        <translation>在 Throne 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
+        <source>Block all traffic outside Thronic while it runs, even with no profile on.</source>
+        <translation>在 Thronic 运行时阻止所有外部流量，即使没有配置档开启也如此。</translation>
     </message>
     <message>
         <source>Kill switch</source>
@@ -965,8 +965,8 @@ Outbound: %4</source>
         <translation>始终以标准用户身份启动</translation>
     </message>
     <message>
-        <source>Could not register the handler for throne:// links.</source>
-        <translation>无法为 throne:// 链接注册处理工具。</translation>
+        <source>Could not register the handler for thronic:// links.</source>
+        <translation>无法为 thronic:// 链接注册处理工具。</translation>
     </message>
     <message>
         <source>Could not register the config file associations.</source>
@@ -1013,8 +1013,8 @@ Outbound: %4</source>
         <translation>至少选择一个部分以包含在备份中。</translation>
     </message>
     <message>
-        <source>Throne Backup (*.thrbackup)</source>
-        <translation>Throne 备份 (*.thrbackup)</translation>
+        <source>Thronic Backup (*.thrbackup)</source>
+        <translation>Thronic 备份 (*.thrbackup)</translation>
     </message>
     <message>
         <source>Backup failed</source>
@@ -1065,8 +1065,8 @@ Outbound: %4</source>
         <translation>未知或格式错误的参数 &quot;%1&quot;。 使用以逗号间隔的 hwid=…, os=…, osVersion=…, model=… 。</translation>
     </message>
     <message>
-        <source>Not a valid Throne backup file.</source>
-        <translation>不是有效的 Throne 备份文件。</translation>
+        <source>Not a valid Thronic backup file.</source>
+        <translation>不是有效的 Thronic 备份文件。</translation>
     </message>
     <message>
         <source>Unsupported backup format version: %1.
@@ -1150,8 +1150,8 @@ Select which parts to restore:</source>
     </message>
     <message>
         <source>Each selected part replaces the current data. This cannot be undone.
-Throne will restart to complete the restore.</source>
-        <translation>每个选中部分会替换当前的数据。 这个操作无法撤销。 Throne 将会重启以完成恢复。</translation>
+Thronic will restart to complete the restore.</source>
+        <translation>每个选中部分会替换当前的数据。 这个操作无法撤销。 Thronic 将会重启以完成恢复。</translation>
     </message>
     <message>
         <source>Restore</source>
@@ -1334,9 +1334,9 @@ Throne will restart to complete the restore.</source>
         <translation>恢复数据库失败: %1</translation>
     </message>
     <message numerus="yes">
-        <source>Skipped %n routing rule(s) that use conditions this version of Throne does not support.</source>
+        <source>Skipped %n routing rule(s) that use conditions this version of Thronic does not support.</source>
         <translation>
-            <numerusform>跳过了 %n 条路由规则，这些规则使用了这一版本的 Throne 不支持的条件。</numerusform>
+            <numerusform>跳过了 %n 条路由规则，这些规则使用了这一版本的 Thronic 不支持的条件。</numerusform>
         </translation>
     </message>
     <message>
@@ -1344,8 +1344,8 @@ Throne will restart to complete the restore.</source>
         <translation>恢复完成</translation>
     </message>
     <message>
-        <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
-        <translation>备份成功恢复。 Throne 现在将要重启以使得更改生效。</translation>
+        <source>Backup restored successfully. Thronic will now restart for the changes to take effect.</source>
+        <translation>备份成功恢复。 Thronic 现在将要重启以使得更改生效。</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -1384,8 +1384,8 @@ Throne will restart to complete the restore.</source>
         <translation>常规</translation>
     </message>
     <message>
-        <source>Ignore TLS errors in Throne&apos;s own requests</source>
-        <translation>在 Throne 自身的请求中忽略 TLS 错误</translation>
+        <source>Ignore TLS errors in Thronic&apos;s own requests</source>
+        <translation>在 Thronic 自身的请求中忽略 TLS 错误</translation>
     </message>
     <message>
         <source>Latency</source>
@@ -1432,8 +1432,8 @@ Throne will restart to complete the restore.</source>
         <translation>当系统代理被关闭时重启代理</translation>
     </message>
     <message>
-        <source>Send Throne&apos;s own requests through the proxy</source>
-        <translation>通过代理发送 Throne 自己的请求</translation>
+        <source>Send Thronic&apos;s own requests through the proxy</source>
+        <translation>通过代理发送 Thronic 自己的请求</translation>
     </message>
     <message>
         <source>Speed Test</source>
@@ -1448,8 +1448,8 @@ Throne will restart to complete the restore.</source>
         <translation>订阅</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
+        <source>Thronic API</source>
+        <translation>Thronic API</translation>
     </message>
     <message>
         <source>Updates and Downloads</source>
@@ -2961,12 +2961,12 @@ Included: %2</source>
         <translation>快捷键</translation>
     </message>
     <message>
-        <source>Throne API</source>
-        <translation>Throne API</translation>
+        <source>Thronic API</source>
+        <translation>Thronic API</translation>
     </message>
     <message>
-        <source>Enable the Throne API</source>
-        <translation>启用 Throne API</translation>
+        <source>Enable the Thronic API</source>
+        <translation>启用 Thronic API</translation>
     </message>
     <message>
         <source>Listen on</source>
@@ -3025,8 +3025,8 @@ Included: %2</source>
         <translation>状态</translation>
     </message>
     <message>
-        <source>Devices on your network can control Throne with this key. Your firewall may ask to allow Throne.</source>
-        <translation>你的网络上的设备可以用这个钥匙控制 Throne。 你的防火墙可能要求允许 Throne。</translation>
+        <source>Devices on your network can control Thronic with this key. Your firewall may ask to allow Thronic.</source>
+        <translation>你的网络上的设备可以用这个钥匙控制 Thronic。 你的防火墙可能要求允许 Thronic。</translation>
     </message>
     <message>
         <source>Global hotkeys can only be a single key combination.</source>
@@ -3045,8 +3045,8 @@ Included: %2</source>
         <translation>&quot;%1&quot; 也被分配给 &quot;%2&quot;。</translation>
     </message>
     <message>
-        <source>Scripts connect with thronectl or the Throne API library.</source>
-        <translation>脚本用 thronectl 或 Throne API 库进行连接。</translation>
+        <source>Scripts connect with thronectl or the Thronic API library.</source>
+        <translation>脚本用 thronectl 或 Thronic API 库进行连接。</translation>
     </message>
     <message>
         <source>Hide</source>
@@ -3790,8 +3790,8 @@ Included: %2</source>
         <translation>导入路由配置档</translation>
     </message>
     <message>
-        <source>Paste a Throne route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-        <translation>粘贴一个 Throne 路由链接，一个 remoteRoute 链接，一个 base64 blob 或者一个 JSON 规则数组</translation>
+        <source>Paste a Thronic route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
+        <translation>粘贴一个 Thronic 路由链接，一个 remoteRoute 链接，一个 base64 blob 或者一个 JSON 规则数组</translation>
     </message>
     <message>
         <source>Could not import this routing profile:
@@ -4631,8 +4631,8 @@ Close without saving?</source>
         <translation>更新</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>Throne %1 可供使用，你正在使用 %2。</translation>
+        <source>Thronic %1 is available, you are using %2.</source>
+        <translation>Thronic %1 可供使用，你正在使用 %2。</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -4766,8 +4766,8 @@ Close without saving?</source>
         <translation>浏览器中打开</translation>
     </message>
     <message>
-        <source>This server requires single sign-on in a browser, which Throne does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
-        <translation>这个服务器想要在浏览器中进行单点登录，而 Throne 还未支持。可以在这里取消，然后使用带直接凭证的配置档，或者在配置档的高级设置中提高认证的 cookie。</translation>
+        <source>This server requires single sign-on in a browser, which Thronic does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile&apos;s advanced settings.</source>
+        <translation>这个服务器想要在浏览器中进行单点登录，而 Thronic 还未支持。可以在这里取消，然后使用带直接凭证的配置档，或者在配置档的高级设置中提高认证的 cookie。</translation>
     </message>
     <message>
         <source>Unsupported authentication request: %1</source>
@@ -5791,8 +5791,8 @@ Close without saving?</source>
         <translation>Xray Outbound JSON，详情请阅读 Xray 文档。</translation>
     </message>
     <message>
-        <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
-        <translation>Xray 完整配置 (Throne 添加一个 socks inbound (套接字入站)并把 sing-box 用于 tun / 路由)。</translation>
+        <source>Xray full config (Thronic adds a socks inbound and uses sing-box for tun/routing).</source>
+        <translation>Xray 完整配置 (Thronic 添加一个 socks inbound (套接字入站)并把 sing-box 用于 tun / 路由)。</translation>
     </message>
     <message>
         <source>Please fill the complete config.</source>
@@ -6627,8 +6627,8 @@ Close without saving?</source>
         <translation>本地主机名</translation>
     </message>
     <message>
-        <source>Token the core generates itself; bind Throne OTP entries in the main editor.</source>
-        <translation>由核心自身生成的令牌；在主编辑器中绑定 Throne OTP 条目。</translation>
+        <source>Token the core generates itself; bind Thronic OTP entries in the main editor.</source>
+        <translation>由核心自身生成的令牌；在主编辑器中绑定 Thronic OTP 条目。</translation>
     </message>
     <message>
         <source>Software Token</source>
@@ -7981,12 +7981,12 @@ Close without saving?</source>
 <context>
     <name>GuiStartup</name>
     <message>
-        <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-        <translation>这台电脑上正在运行后台 Throne (PID %1) (数据目录: %2)。它运行期间此处无法使用 Tun 模式；请停止它或使用 thronectl。</translation>
+        <source>A background Thronic (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
+        <translation>这台电脑上正在运行后台 Thronic (PID %1) (数据目录: %2)。它运行期间此处无法使用 Tun 模式；请停止它或使用 thronectl。</translation>
     </message>
     <message>
-        <source>Throne is running in the background</source>
-        <translation>Throne 正在后台运行</translation>
+        <source>Thronic is running in the background</source>
+        <translation>Thronic 正在后台运行</translation>
     </message>
 </context>
 <context>
@@ -9225,8 +9225,8 @@ Close without saving?</source>
         <translation>请赋予核心 root 权限</translation>
     </message>
     <message>
-        <source>Please run Throne as admin</source>
-        <translation>请以管理员身份运行 Throne</translation>
+        <source>Please run Thronic as admin</source>
+        <translation>请以管理员身份运行 Thronic</translation>
     </message>
     <message>
         <source>Requesting permission</source>
@@ -9237,16 +9237,16 @@ Close without saving?</source>
         <translation>请在打开的终端中输入您的密码，然后重试</translation>
     </message>
     <message>
-        <source>Restart as administrator was cancelled, Throne keeps running</source>
-        <translation>取消了以管理员身份重启，Throne 仍在运行中</translation>
+        <source>Restart as administrator was cancelled, Thronic keeps running</source>
+        <translation>取消了以管理员身份重启，Thronic 仍在运行中</translation>
     </message>
     <message>
         <source>Disable kill switch</source>
         <translation>禁用急停开关</translation>
     </message>
     <message>
-        <source>Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked.</source>
-        <translation>关闭该急停开关吗？不经过 Throne 的流量将不再被阻止。</translation>
+        <source>Turn off the kill switch? Traffic that does not go through Thronic will no longer be blocked.</source>
+        <translation>关闭该急停开关吗？不经过 Thronic 的流量将不再被阻止。</translation>
     </message>
     <message>
         <source>The sing-box API is disabled. Set a listen port in Settings &gt; Integration Settings &gt; Core APIs.</source>
@@ -9281,8 +9281,8 @@ Close without saving?</source>
         <translation>安装仪表盘失败</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>从这个安装中运行的后台 Throne (PID %1) 会导致更新不可用；请先停止它。</translation>
+        <source>Update is unavailable while a background Thronic (PID %1) runs from this installation; stop it first.</source>
+        <translation>从这个安装中运行的后台 Thronic (PID %1) 会导致更新不可用；请先停止它。</translation>
     </message>
     <message>
         <source>Last download request has not finished yet</source>
@@ -9467,14 +9467,14 @@ Close without saving?</source>
     <message>
         <source>Tun mode and the kill switch need the core to run with administrator rights.
 
-Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
+Grant them once with a Windows confirmation; Thronic itself keeps running as a standard user.</source>
         <translation>Tun 模式和急停开关需要核心以管理员权限运行。
 
-只需用一次 Windows 确认授予它们权限一次；Throne 本身仍以标准用户身份运行。</translation>
+只需用一次 Windows 确认授予它们权限一次；Thronic 本身仍以标准用户身份运行。</translation>
     </message>
     <message>
-        <source>The update was cancelled, Throne keeps running</source>
-        <translation>更新已被取消，Throne 继续运行</translation>
+        <source>The update was cancelled, Thronic keeps running</source>
+        <translation>更新已被取消，Thronic 继续运行</translation>
     </message>
     <message>
         <source>Service check</source>
@@ -9503,14 +9503,14 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
     <message>
         <source>The core did not get administrator rights, although they were granted. The log shows why.
 
-Restart Throne as administrator to use Tun mode and the kill switch.</source>
+Restart Thronic as administrator to use Tun mode and the kill switch.</source>
         <translation>核心没有获得管理员权限，尽管它们被授予了。日志显示了原因。
 
-以管理员身份重启 Throne 以使用 Tun 模式和急停开关。</translation>
+以管理员身份重启 Thronic 以使用 Tun 模式和急停开关。</translation>
     </message>
     <message>
-        <source>Throne can restart as administrator instead.</source>
-        <translation>可以改为以管理员身份重启 Throne。</translation>
+        <source>Thronic can restart as administrator instead.</source>
+        <translation>可以改为以管理员身份重启 Thronic。</translation>
     </message>
     <message>
         <source>Pin to top</source>
@@ -10618,8 +10618,8 @@ Deleted %5 Profiles:
         <translation>预期 --form-entry=FORM:OPTION=VALUE，已忽略： %1</translation>
     </message>
     <message>
-        <source>Configure a proxy through Throne&apos;s chain instead, ignored: %1</source>
-        <translation>改为通过 Throne 的链来配置代理，已忽略： %1</translation>
+        <source>Configure a proxy through Thronic&apos;s chain instead, ignored: %1</source>
+        <translation>改为通过 Thronic 的链来配置代理，已忽略： %1</translation>
     </message>
     <message>
         <source>Unknown OpenConnect option, ignored: %1</source>
@@ -10778,20 +10778,20 @@ Deleted %5 Profiles:
         <translation>自动更新： 正在运行 %1</translation>
     </message>
     <message>
-        <source>Throne is running in the background (PID %1). Stop the service or use thronectl.</source>
-        <translation>Throne 正在后台运行 (PID %1)。请停止该服务或使用 thronectl。</translation>
+        <source>Thronic is running in the background (PID %1). Stop the service or use thronectl.</source>
+        <translation>Thronic 正在后台运行 (PID %1)。请停止该服务或使用 thronectl。</translation>
     </message>
     <message>
-        <source>Throne is running in the background. Stop the service or use thronectl.</source>
-        <translation>Throne 正在后台运行。请停止该服务或使用 thronectl。</translation>
+        <source>Thronic is running in the background. Stop the service or use thronectl.</source>
+        <translation>Thronic 正在后台运行。请停止该服务或使用 thronectl。</translation>
     </message>
     <message>
-        <source>Another Throne instance (PID %1)</source>
-        <translation>另一个 Throne 实例 (PID %1)</translation>
+        <source>Another Thronic instance (PID %1)</source>
+        <translation>另一个 Thronic 实例 (PID %1)</translation>
     </message>
     <message>
-        <source>Another Throne instance</source>
-        <translation>另一个 Throne 实例</translation>
+        <source>Another Thronic instance</source>
+        <translation>另一个 Thronic 实例</translation>
     </message>
     <message>
         <source>%1 is using this data directory:
@@ -10800,8 +10800,8 @@ Deleted %5 Profiles:
 %2</translation>
     </message>
     <message>
-        <source>[Warn] Throne did not shut down cleanly last time. Diagnostics were saved to: %1</source>
-        <translation>[警告] 上次 Throne 没有正常干净的关闭。诊断信息已被保存到： %1</translation>
+        <source>[Warn] Thronic did not shut down cleanly last time. Diagnostics were saved to: %1</source>
+        <translation>[警告] 上次 Thronic 没有正常干净的关闭。诊断信息已被保存到： %1</translation>
     </message>
     <message>
         <source>never</source>
@@ -11254,12 +11254,12 @@ How to update?</source>
         <translation>流量统计已暂停</translation>
     </message>
     <message>
-        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when Throne restarts.</source>
-        <translation>统计数据库不可用 (%1)。 本次会话将暂停统计功能，将在 Throne 重启时重建该文件。</translation>
+        <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when Thronic restarts.</source>
+        <translation>统计数据库不可用 (%1)。 本次会话将暂停统计功能，将在 Thronic 重启时重建该文件。</translation>
     </message>
     <message>
-        <source>Writing statistics keeps failing (%1). Statistics are paused until Throne restarts.</source>
-        <translation>写入统计信息持续失败（%1）。统计功能将暂停，直至 Throne 重启。</translation>
+        <source>Writing statistics keeps failing (%1). Statistics are paused until Thronic restarts.</source>
+        <translation>写入统计信息持续失败（%1）。统计功能将暂停，直至 Thronic 重启。</translation>
     </message>
     <message>
         <source>Local</source>
@@ -11350,8 +11350,8 @@ How to update?</source>
         <translation>已更改: %1</translation>
     </message>
     <message>
-        <source>Throne needs at least one group.</source>
-        <translation>Throne 至少需要一个分组。</translation>
+        <source>Thronic needs at least one group.</source>
+        <translation>Thronic 至少需要一个分组。</translation>
     </message>
     <message>
         <source>This group&apos;s subscription is being updated. Try again when it finishes.</source>
@@ -11606,12 +11606,12 @@ How to update?</source>
         <translation>列为 %1</translation>
     </message>
     <message>
-        <source>The custom Xray config uses the tag &quot;%1&quot;, which Throne also generates for another Xray profile; rename it in the custom config</source>
-        <translation>自定义 Xray 配置使用了标记 &quot;%1&quot;，Throne 也为另一个 Xray 配置档生成了该标记；在自定义配置中重命名它</translation>
+        <source>The custom Xray config uses the tag &quot;%1&quot;, which Thronic also generates for another Xray profile; rename it in the custom config</source>
+        <translation>自定义 Xray 配置使用了标记 &quot;%1&quot;，Thronic 也为另一个 Xray 配置档生成了该标记；在自定义配置中重命名它</translation>
     </message>
     <message>
-        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-        <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 Throne 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
+        <source>The custom Xray config&apos;s selector &quot;%1&quot; also matches &quot;%2&quot;, which Thronic generates for another Xray profile; make the selector more specific in the custom config</source>
+        <translation>自定义 Xray 配置的选择器 &quot;%1&quot; 也匹配 &quot;%2&quot;，后者是 Thronic 为另一个 Xray 配置档生成的；在自定义配置中使选择器更具体</translation>
     </message>
     <message>
         <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
@@ -11638,8 +11638,8 @@ How to update?</source>
         <translation>这两个设置将使用相同的端口。选择一个不同的端口，然后再次尝试。</translation>
     </message>
     <message>
-        <source>Throne is shutting down, so the settings were not saved.</source>
-        <translation>Throne 正在关闭，因此设置未被保存。</translation>
+        <source>Thronic is shutting down, so the settings were not saved.</source>
+        <translation>Thronic 正在关闭，因此设置未被保存。</translation>
     </message>
     <message>
         <source>the routing profiles are open for editing</source>
@@ -11660,26 +11660,26 @@ How to update?</source>
     <message>
         <source>IPv4 forwarding is on for the network adapter &quot;%1&quot;, usually because Mobile Hotspot or Internet Connection Sharing is sharing it.
 
-Windows then ignores the adapter binding that keeps Throne&apos;s own connections out of the Tun, so they loop back into it and fail.
+Windows then ignores the adapter binding that keeps Thronic&apos;s own connections out of the Tun, so they loop back into it and fail.
 
-To fix this, share the hotspot from the throne-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
+To fix this, share the hotspot from the thronic-tun adapter instead of &quot;%1&quot; (Settings &gt; Mobile hotspot &gt; Share my internet connection from), or turn the hotspot off while using Tun mode.</source>
         <translation>IPv4 转发在网络适配器 "%1" 上开启，这通常是因为“移动热点”或“Internet 连接共享”功能共享它。
 
-然后，导致 Windows 忽略旨在阻止 Throne 自身的连接进入 Tun 模式的适配器绑定，从而使流量回环到其本身而导致连接失败。
+然后，导致 Windows 忽略旨在阻止 Thronic 自身的连接进入 Tun 模式的适配器绑定，从而使流量回环到其本身而导致连接失败。
 
-要修复这个问题，从 throne-tun 适配器而不是 "%1" 中共享热点 (设置&gt; 移动热点 &gt; 共享我的互联网连接来自)，或者在运行 Tun 模式时关闭热点。</translation>
+要修复这个问题，从 thronic-tun 适配器而不是 "%1" 中共享热点 (设置&gt; 移动热点 &gt; 共享我的互联网连接来自)，或者在运行 Tun 模式时关闭热点。</translation>
     </message>
     <message>
         <source>System DNS not restored</source>
         <translation>系统 DNS 未恢复</translation>
     </message>
     <message>
-        <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
+        <source>After Tun stopped, Thronic could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
 
-Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-        <translation>TUN 停止后，Throne 无法恢复以下这些网络服务的 DNS 服务器设置: %1。在它们恢复前，网站可能无法加载。
+Thronic keeps retrying in the background, and restarting Thronic retries as well.</source>
+        <translation>TUN 停止后，Thronic 无法恢复以下这些网络服务的 DNS 服务器设置: %1。在它们恢复前，网站可能无法加载。
 
-Throne 会在后台持续重试；重启 Throne 也会触发重试。</translation>
+Thronic 会在后台持续重试；重启 Thronic 也会触发重试。</translation>
     </message>
     <message>
         <source>No profile can be used to build the routing configuration: add a proxy profile first.</source>
@@ -11863,8 +11863,8 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
         <translation>防止修改</translation>
     </message>
     <message>
-        <source>Use the route object as written, without Throne&apos;s DNS and Xray additions.</source>
-        <translation>按原样使用路由对象，不带 Throne 的 DNS 和 Xray 附加项。</translation>
+        <source>Use the route object as written, without Thronic&apos;s DNS and Xray additions.</source>
+        <translation>按原样使用路由对象，不带 Thronic 的 DNS 和 Xray 附加项。</translation>
     </message>
     <message>
         <source>Format JSON</source>
@@ -12057,8 +12057,8 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
         <translation>URL</translation>
     </message>
     <message>
-        <source>https://... (throne://route link, base64, or JSON)</source>
-        <translation>https://... (throne://路由链接, base64 或 JSON)</translation>
+        <source>https://... (thronic://route link, base64, or JSON)</source>
+        <translation>https://... (thronic://路由链接, base64 或 JSON)</translation>
     </message>
     <message>
         <source>Auto update</source>
@@ -13115,8 +13115,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>急停开关需要核心以管理员身份运行。</translation>
     </message>
     <message>
-        <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-        <translation>Throne 已更新：请重新授予核心管理员权限，以重新启用急停开关。</translation>
+        <source>Thronic was updated: grant the core administrator rights again to turn the kill switch back on.</source>
+        <translation>Thronic 已更新：请重新授予核心管理员权限，以重新启用急停开关。</translation>
     </message>
     <message>
         <source>The kill switch needs the core to have root privileges.</source>
@@ -13155,8 +13155,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>[急停开关] 警告: %1</translation>
     </message>
     <message>
-        <source>[Kill switch] On: only traffic through Throne can leave this device.</source>
-        <translation>[急停开关] 开启: 只有通过 Throne 的流量才能离开这个设备。</translation>
+        <source>[Kill switch] On: only traffic through Thronic can leave this device.</source>
+        <translation>[急停开关] 开启: 只有通过 Thronic 的流量才能离开这个设备。</translation>
     </message>
     <message>
         <source>[Kill switch] New settings applied.</source>
@@ -13558,8 +13558,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该解析器 IP 列表属于另一个安装，因此它未被导入。</translation>
     </message>
     <message>
-        <source>Throne does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
-        <translation>Throne 不支持 Xray 传输 &quot;%1&quot;。使用 raw, xhttp, ws, httpupgrade, grpc, kcp 或 xdrive 。</translation>
+        <source>Thronic does not support the Xray transport &quot;%1&quot;. Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
+        <translation>Thronic 不支持 Xray 传输 &quot;%1&quot;。使用 raw, xhttp, ws, httpupgrade, grpc, kcp 或 xdrive 。</translation>
     </message>
     <message>
         <source>Xray does not support the security &quot;%1&quot;. Use none, tls or reality.</source>
@@ -13826,20 +13826,20 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>已从导入的配置中移除 Clash API：这台计算机上的网页和程序可能会使用它来控制核心，以及其 external_ui 设置下载文件。</translation>
     </message>
     <message>
-        <source>Removed the V2Ray API from the imported configuration: Throne&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
-        <translation>已从导入的配置中移除 V2Ray API：Throne 的核心在没有它的情况下构建，无法启动，并且它会在这台计算机上打开一个统计端口。</translation>
+        <source>Removed the V2Ray API from the imported configuration: Thronic&apos;s core is built without it and would not start, and it would open a statistics port on this computer.</source>
+        <translation>已从导入的配置中移除 V2Ray API：Thronic 的核心在没有它的情况下构建，无法启动，并且它会在这台计算机上打开一个统计端口。</translation>
     </message>
     <message>
-        <source>Removed the inbounds from the imported configuration: Throne adds its own local inbound, and these could let other devices connect through this computer.</source>
-        <translation>已从导入的配置中删除入站：Throne 会添加它自己的本地入站，而这些入站可能会让其他设备通过这台计算机进行连接。</translation>
+        <source>Removed the inbounds from the imported configuration: Thronic adds its own local inbound, and these could let other devices connect through this computer.</source>
+        <translation>已从导入的配置中删除入站：Thronic 会添加它自己的本地入站，而这些入站可能会让其他设备通过这台计算机进行连接。</translation>
     </message>
     <message>
-        <source>Removed the environment variables from the imported configuration: they would apply to Throne&apos;s core and to the programs it starts.</source>
-        <translation>已从导入的配置中移除环境变量：它们会应用到 Throne 的核心以及它启动的程序。</translation>
+        <source>Removed the environment variables from the imported configuration: they would apply to Thronic&apos;s core and to the programs it starts.</source>
+        <translation>已从导入的配置中移除环境变量：它们会应用到 Thronic 的核心以及它启动的程序。</translation>
     </message>
     <message>
-        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in Throne&apos;s folder.</source>
-        <translation>已从导入的配置中移除地理数据更新器：它会从发送者选择的地址下载文件并替换 Throne 的文件夹中的文件。</translation>
+        <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in Thronic&apos;s folder.</source>
+        <translation>已从导入的配置中移除地理数据更新器：它会从发送者选择的地址下载文件并替换 Thronic 的文件夹中的文件。</translation>
     </message>
     <message>
         <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -14456,8 +14456,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>只有最后的 %1[Peer] 节被使用。</translation>
     </message>
     <message>
-        <source>Ignored; Throne sends all traffic of this profile through the tunnel.</source>
-        <translation>已忽略；Throne 通过隧道发送这个配置档的所有流量。</translation>
+        <source>Ignored; Thronic sends all traffic of this profile through the tunnel.</source>
+        <translation>已忽略；Thronic 通过隧道发送这个配置档的所有流量。</translation>
     </message>
     <message>
         <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -14664,12 +14664,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>VLESS 配置档无法存储这个设置，因此已被忽略。只有当其中没有其他需修复的内容时，这样的 outbound (出站连接)才会按书写原样保留。</translation>
     </message>
     <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
-        <translation>重命名这个键为 &quot;%1&quot;: Throne 只读取该拼写，而丢弃其值会削弱连接的安全性。</translation>
+        <source>Rename this key to &quot;%1&quot;: Thronic reads only that spelling, and dropping its value would weaken the connection&apos;s security.</source>
+        <translation>重命名这个键为 &quot;%1&quot;: Thronic 只读取该拼写，而丢弃其值会削弱连接的安全性。</translation>
     </message>
     <message>
-        <source>Rename this key to &quot;%1&quot;: Throne reads only that spelling, so its value was ignored.</source>
-        <translation>重命名这个键为 &quot;%1&quot;: Throne 只读取该拼写，因此其值已被忽略。</translation>
+        <source>Rename this key to &quot;%1&quot;: Thronic reads only that spelling, so its value was ignored.</source>
+        <translation>重命名这个键为 &quot;%1&quot;: Thronic 只读取该拼写，因此其值已被忽略。</translation>
     </message>
     <message>
         <source>Could not be parsed.</source>
@@ -15658,16 +15658,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该辅助程序是用无效参数启动的。</translation>
     </message>
     <message>
-        <source>Could not copy ThroneCore into its protected folder.</source>
-        <translation>无法复制 ThroneCore 到其保护的文件夹中。</translation>
+        <source>Could not copy ThronicCore into its protected folder.</source>
+        <translation>无法复制 ThronicCore 到其保护的文件夹中。</translation>
     </message>
     <message>
-        <source>Could not register the scheduled task that starts ThroneCore as administrator.</source>
-        <translation>无法注册以管理员权限启动 ThroneCore 的计划任务。</translation>
+        <source>Could not register the scheduled task that starts ThronicCore as administrator.</source>
+        <translation>无法注册以管理员权限启动 ThronicCore 的计划任务。</translation>
     </message>
     <message>
-        <source>Could not remove the scheduled task or the protected copy of ThroneCore.</source>
-        <translation>无法删除计划任务或 ThroneCore 的受保护副本。</translation>
+        <source>Could not remove the scheduled task or the protected copy of ThronicCore.</source>
+        <translation>无法删除计划任务或 ThronicCore 的受保护副本。</translation>
     </message>
     <message>
         <source>Could not prepare or start the updater.</source>
@@ -15881,8 +15881,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>阻止</translation>
     </message>
     <message>
-        <source>Block the rest (Throne)</source>
-        <translation>拦截其余流量 (Throne)</translation>
+        <source>Block the rest (Thronic)</source>
+        <translation>拦截其余流量 (Thronic)</translation>
     </message>
     <message>
         <source>Built with %1</source>
@@ -15905,12 +15905,12 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>无法构建配置: %1</translation>
     </message>
     <message>
-        <source>DNS hijack (Throne)</source>
-        <translation>DNS 劫持 (Throne)</translation>
+        <source>DNS hijack (Thronic)</source>
+        <translation>DNS 劫持 (Thronic)</translation>
     </message>
     <message>
-        <source>DNS inbound guard (Throne)</source>
-        <translation>DNS 入站防护 (Throne)</translation>
+        <source>DNS inbound guard (Thronic)</source>
+        <translation>DNS 入站防护 (Thronic)</translation>
     </message>
     <message>
         <source>Destination: %1</source>
@@ -15933,8 +15933,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>域名</translation>
     </message>
     <message>
-        <source>Domain resolve (Throne)</source>
-        <translation>域名解析 (Throne)</translation>
+        <source>Domain resolve (Thronic)</source>
+        <translation>域名解析 (Thronic)</translation>
     </message>
     <message>
         <source>Domain: %1</source>
@@ -15953,8 +15953,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>错误: %1</translation>
     </message>
     <message>
-        <source>Extra Core goes direct (Throne)</source>
-        <translation>额外核心走直连 (Throne)</translation>
+        <source>Extra Core goes direct (Thronic)</source>
+        <translation>额外核心走直连 (Thronic)</translation>
     </message>
     <message>
         <source>Found %1, domain %2</source>
@@ -15993,8 +15993,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>%1 的 L3 网络层桥接副本</translation>
     </message>
     <message>
-        <source>L3 bridge direct (Throne)</source>
-        <translation>L3 网络层桥接直连 (Throne)</translation>
+        <source>L3 bridge direct (Thronic)</source>
+        <translation>L3 网络层桥接直连 (Thronic)</translation>
     </message>
     <message>
         <source>Matched %1</source>
@@ -16085,16 +16085,16 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>嗅探</translation>
     </message>
     <message>
-        <source>Sniff (Throne)</source>
-        <translation>嗅探 (Throne)</translation>
+        <source>Sniff (Thronic)</source>
+        <translation>嗅探 (Thronic)</translation>
     </message>
     <message>
         <source>Sniffed protocol</source>
         <translation>嗅探协议</translation>
     </message>
     <message>
-        <source>System DNS (Throne)</source>
-        <translation>系统 DNS (Throne)</translation>
+        <source>System DNS (Thronic)</source>
+        <translation>系统 DNS (Thronic)</translation>
     </message>
     <message>
         <source>Test</source>
@@ -16125,8 +16125,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>该测试失败: %1</translation>
     </message>
     <message>
-        <source>Tunnel gate (Throne)</source>
-        <translation>隧道网关 (Throne)</translation>
+        <source>Tunnel gate (Thronic)</source>
+        <translation>隧道网关 (Thronic)</translation>
     </message>
     <message>
         <source>Unknown outbound</source>
@@ -16137,8 +16137,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>嗅探规则在连接的第一个数据包中查找的内容。</translation>
     </message>
     <message>
-        <source>Xray bridge (Throne)</source>
-        <translation>Xray 桥接 (Throne)</translation>
+        <source>Xray bridge (Thronic)</source>
+        <translation>Xray 桥接 (Thronic)</translation>
     </message>
     <message>
         <source>a protocol</source>
@@ -17147,8 +17147,8 @@ Remove that endpoint from this routing profile as well?</source>
 <context>
     <name>Engine::ConnectionManager</name>
     <message>
-        <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-        <translation>这台电脑上后台 Throne (PID %1) 拥有 Tun；停止它或使用 thronectl。</translation>
+        <source>A background Thronic (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
+        <translation>这台电脑上后台 Thronic (PID %1) 拥有 Tun；停止它或使用 thronectl。</translation>
     </message>
 </context>
 <context>
@@ -17162,8 +17162,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>核心在 %1 内未连接，正在重启。</translation>
     </message>
     <message>
-        <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-        <translation>Throne 无法打开核心连接到的本地通道 (%1)，所以无法启动任何配置档。</translation>
+        <source>Thronic could not open the local channel the core connects to (%1), so no profile can start.</source>
+        <translation>Thronic 无法打开核心连接到的本地通道 (%1)，所以无法启动任何配置档。</translation>
     </message>
     <message>
         <source>The core keeps exiting, so it is no longer restarted. Use Restart core to try again.</source>
@@ -17246,8 +17246,8 @@ Remove that endpoint from this routing profile as well?</source>
         <translation>响应太大</translation>
     </message>
     <message>
-        <source>Throne is shutting down</source>
-        <translation>Throne 正在关机</translation>
+        <source>Thronic is shutting down</source>
+        <translation>Thronic 正在关机</translation>
     </message>
     <message>
         <source>a frame failed authentication, most likely the key is wrong</source>

@@ -1,4 +1,4 @@
-name: Throne build matrix
+name: Thronic build matrix
 on:
   workflow_dispatch:
     inputs:
@@ -166,7 +166,7 @@ jobs:
       - name: Uploading Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: Throne-${{ github.sha }}-Common-${{ matrix.cross_os }}-${{ matrix.cross_arch }}
+          name: Thronic-${{ github.sha }}-Common-${{ matrix.cross_os }}-${{ matrix.cross_arch }}
           path: artifacts.tgz
           compression-level: 0
   build-android:
@@ -205,8 +205,8 @@ jobs:
       - name: Uploading Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: ThroneCore-android-${{ github.sha }}
-          path: deployment/android/ThroneCore.aar
+          name: ThronicCore-android-${{ github.sha }}
+          path: deployment/android/ThronicCore.aar
           if-no-files-found: error
           compression-level: 0
   # The dashboard bundles Noto Color Emoji (5.7 MB of its 8.2 MB) for the flags Windows can't draw. Other emoji fall
@@ -364,7 +364,7 @@ jobs:
         name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: Throne-${{ github.sha }}-Common-${{ matrix.common }}
+          name: Thronic-${{ github.sha }}-Common-${{ matrix.common }}
           path: download-artifact
       # ========================================================================================================= Qt Install
       - name: Install Qt
@@ -439,7 +439,7 @@ jobs:
         name: Uploading Artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: Throne-${{ github.sha }}-${{ matrix.dest_suffix }}
+          name: Thronic-${{ github.sha }}-${{ matrix.dest_suffix }}
           path: artifacts.tgz
           compression-level: 0
   # The bundled-Qt Linux builds, in the manylinux_2_28 image (AlmaLinux 8, glibc 2.28) that throneproj/buildqt builds
@@ -478,7 +478,7 @@ jobs:
       - name: Checking out sources
         uses: actions/checkout@v7.0.1
       - *download-dashboard
-      # Throne's CMakeLists needs X11 and xcb, Qt6Gui's config OpenGL, and the link resolves libQt6Gui's libxkbcommon;
+      # Thronic's CMakeLists needs X11 and xcb, Qt6Gui's config OpenGL, and the link resolves libQt6Gui's libxkbcommon;
       # cmake, patchelf and binutils come with the image. EL8's ninja-build 1.8 can't read CMake 4's multi-output rules.
       - name: Installing the build dependencies
         run: |
@@ -529,7 +529,7 @@ jobs:
       contents: read
     timeout-minutes: 20
     env:
-      THRONE_DIR: ${{ github.workspace }}/deployment/linux-amd64
+      THRONIC_DIR: ${{ github.workspace }}/deployment/linux-amd64
       THRONECTL: ${{ github.workspace }}/throne-api/thronectl
     steps:
       # actions/checkout only says "not our ref" when the pinned commit was never pushed.
@@ -558,7 +558,7 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: Throne-${{ github.sha }}-linux-amd64
+          name: Thronic-${{ github.sha }}-linux-amd64
           path: download-artifact
       - name: Unpacking the build
         run: tar xzf download-artifact/artifacts.tgz
@@ -617,7 +617,7 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          pattern: Throne-${{ github.sha }}-${{ matrix.artifacts }}
+          pattern: Thronic-${{ github.sha }}-${{ matrix.artifacts }}
           path: download-artifact
       - name: Install packaging tools
         if: matrix.tools
@@ -664,7 +664,7 @@ jobs:
             dir=${entry%%=*}
             limit=${entry#*=}
             IFS=, read -r -a max <<<"$limit"
-            for bin in Throne ThroneCore; do
+            for bin in Thronic ThronicCore; do
               [ -f "deployment/$dir/$bin" ] || { echo "::error::deployment/$dir/$bin is missing"; rc=1; }
             done
             while IFS= read -r -d '' file; do
@@ -692,7 +692,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: Pack-${{ github.sha }}-${{ matrix.target }}
-          path: deployment/Throne-*
+          path: deployment/Thronic-*
           if-no-files-found: error
           compression-level: 0
       - name: Uploading Debug Artifact
@@ -754,7 +754,7 @@ jobs:
         shell: bash
         env:
           TAG: ${{ github.event.inputs.tag }}
-          PKG: Throne-${{ github.event.inputs.tag }}-${{ matrix.package }}
+          PKG: Thronic-${{ github.event.inputs.tag }}-${{ matrix.package }}
           IMAGE: ${{ matrix.image }}
         run: |
           if [ ! -f "download-artifact/$PKG" ]; then
@@ -772,8 +772,8 @@ jobs:
               dnf install -y --setopt=install_weak_deps=False "./$PKG"
             fi
             # The bundled builds also run the updater and, for every download, a TLS plugin carrying its own OpenSSL.
-            bins=(/opt/Throne/Throne /opt/Throne/ThroneCore)
-            for bin in /opt/Throne/updater /opt/Throne/usr/plugins/tls/*.so; do
+            bins=(/opt/Thronic/Thronic /opt/Thronic/ThronicCore)
+            for bin in /opt/Thronic/updater /opt/Thronic/usr/plugins/tls/*.so; do
               if [ -f "$bin" ]; then bins+=("$bin"); fi
             done
             rc=0
@@ -788,15 +788,15 @@ jobs:
               fi
             done
             [ "$rc" = 0 ] || exit 1
-            version=$(/opt/Throne/Throne --headless --version)
+            version=$(/opt/Thronic/Thronic --headless --version)
             echo "$version"
-            if [ "$version" != "Throne $TAG" ]; then
-              echo "::error::Throne --headless --version printed \"$version\", not \"Throne $TAG\""
+            if [ "$version" != "Thronic $TAG" ]; then
+              echo "::error::Thronic --headless --version printed \"$version\", not \"Thronic $TAG\""
               exit 1
             fi
             version=$(thronectl version) || { echo "::error::thronectl version failed in $IMAGE"; exit 1; }
             echo "$version"
-            for file in /usr/lib/systemd/system/throne-web.service /etc/throne/web.env; do
+            for file in /usr/lib/systemd/system/thronic-web.service /etc/thronic/web.env; do
               [ -f "$file" ] || { echo "::error::the package installs no $file"; exit 1; }
             done
           '
@@ -825,7 +825,7 @@ jobs:
           pattern: Pack-${{ github.sha }}-linux-*
           merge-multiple: true
           path: download-artifact
-      # The context mirrors deployment/: linux-<arch>/ holds what the release zip's Throne/ holds.
+      # The context mirrors deployment/: linux-<arch>/ holds what the release zip's Thronic/ holds.
       - name: Preparing the build context
         id: context
         shell: bash
@@ -833,16 +833,16 @@ jobs:
           rm -rf "$CONTEXT"
           mkdir -p "$CONTEXT"
           for arch in amd64 arm64; do
-            zip="download-artifact/Throne-$TAG-linux-$arch.zip"
+            zip="download-artifact/Thronic-$TAG-linux-$arch.zip"
             if [ ! -f "$zip" ]; then
               echo "::error::$zip is missing"
               exit 1
             fi
             unzip -q "$zip" -d "$RUNNER_TEMP/zip-$arch"
-            mv "$RUNNER_TEMP/zip-$arch/Throne" "$CONTEXT/linux-$arch"
+            mv "$RUNNER_TEMP/zip-$arch/Thronic" "$CONTEXT/linux-$arch"
             # The amd64 runner would run a misplaced amd64 binary natively in the arm64 image, so --version cannot tell.
             machine=$([ "$arch" = amd64 ] && echo x86-64 || echo aarch64)
-            for bin in Throne ThroneCore thronectl; do
+            for bin in Thronic ThronicCore thronectl; do
               case "$(file -b "$CONTEXT/linux-$arch/$bin")" in
               *"$machine"*) ;;
               *)
@@ -852,7 +852,7 @@ jobs:
               esac
             done
           done
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/throne"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/thronic"
           push=false
           tags=
           if [ "$PUBLISH" = p ] || [ "$PUBLISH" = r ]; then
@@ -885,7 +885,7 @@ jobs:
             GO_VERSION=${{ env.GO_VERSION }}
           platforms: linux/amd64
           load: true
-          tags: throne-ci:amd64
+          tags: thronic-ci:amd64
       - name: Building the arm64 image
         uses: docker/build-push-action@v7.4.0
         with:
@@ -896,40 +896,40 @@ jobs:
             GO_VERSION=${{ env.GO_VERSION }}
           platforms: linux/arm64
           load: true
-          tags: throne-ci:arm64
+          tags: thronic-ci:arm64
       # The entrypoint already passes --headless.
       - name: Running both images
         shell: bash
         run: |
           for arch in amd64 arm64; do
-            version=$(docker run --rm --platform "linux/$arch" "throne-ci:$arch" --version)
+            version=$(docker run --rm --platform "linux/$arch" "thronic-ci:$arch" --version)
             echo "linux/$arch: $version"
-            if [ "$version" != "Throne $TAG" ]; then
-              echo "::error::linux/$arch: --version printed \"$version\", not \"Throne $TAG\""
+            if [ "$version" != "Thronic $TAG" ]; then
+              echo "::error::linux/$arch: --version printed \"$version\", not \"Thronic $TAG\""
               exit 1
             fi
-            docker run --rm --platform "linux/$arch" --entrypoint thronectl "throne-ci:$arch" version
+            docker run --rm --platform "linux/$arch" --entrypoint thronectl "thronic-ci:$arch" version
           done
       # amd64 only: under QEMU the arm64 start is too slow for a stable deadline.
       - name: Starting the amd64 image, connecting thronectl and the web UI, stopping it
         shell: bash
         run: |
-          docker run -d --name throne-ci --platform linux/amd64 -e 'THRONE_WEB_LISTEN=*:9096' throne-ci:amd64
-          trap 'echo "::group::Container log"; docker logs throne-ci 2>&1; echo "::endgroup::"' EXIT
+          docker run -d --name thronic-ci --platform linux/amd64 -e 'THRONIC_WEB_LISTEN=*:9096' thronic-ci:amd64
+          trap 'echo "::group::Container log"; docker logs thronic-ci 2>&1; echo "::endgroup::"' EXIT
           deadline=$((SECONDS + 90))
-          until docker exec throne-ci /opt/Throne/Throne --health >/dev/null 2>&1; do
-            if [ "$(docker inspect -f '{{.State.Running}}' throne-ci)" != true ] || ((SECONDS >= deadline)); then
-              docker exec throne-ci /opt/Throne/Throne --health || true
+          until docker exec thronic-ci /opt/Thronic/Thronic --health >/dev/null 2>&1; do
+            if [ "$(docker inspect -f '{{.State.Running}}' thronic-ci)" != true ] || ((SECONDS >= deadline)); then
+              docker exec thronic-ci /opt/Thronic/Thronic --health || true
               echo "::error::the container did not report healthy within 90 s"
               exit 1
             fi
             sleep 1
           done
-          docker exec throne-ci /opt/Throne/Throne --health
-          docker exec throne-ci sh -c 'eval "$(/opt/Throne/Throne --print-connection)" && thronectl status'
-          # THRONE_WEB_LISTEN makes the entrypoint run the web UI beside Throne; the image has no curl, so the runner
+          docker exec thronic-ci /opt/Thronic/Thronic --health
+          docker exec thronic-ci sh -c 'eval "$(/opt/Thronic/Thronic --print-connection)" && thronectl status'
+          # THRONIC_WEB_LISTEN makes the entrypoint run the web UI beside Thronic; the image has no curl, so the runner
           # reaches it on the container's address (HTTPS, self-signed).
-          web="https://$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' throne-ci):9096"
+          web="https://$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' thronic-ci):9096"
           deadline=$((SECONDS + 30))
           until curl -fsk -o /dev/null "$web/auth/state"; do
             if ((SECONDS >= deadline)); then
@@ -938,7 +938,7 @@ jobs:
             fi
             sleep 1
           done
-          password=$(docker logs throne-ci 2>&1 | sed -n 's/^thronectl web: created the web UI password: //p' | tail -n1)
+          password=$(docker logs thronic-ci 2>&1 | sed -n 's/^thronectl web: created the web UI password: //p' | tail -n1)
           [ -n "$password" ] || { echo "::error::the container log has no created web UI password"; exit 1; }
           jar="$RUNNER_TEMP/web-cookies"
           # The session cookie counts only together with its CSRF token from the login.
@@ -947,14 +947,14 @@ jobs:
             jq -er 'select(.authenticated == true) | .csrf') || { echo "::error::POST /auth/login did not sign in"; exit 1; }
           curl -fsSk -b "$jar" -H "X-CSRF-Token: $csrf" "$web/api/v1/status" |
             jq -e '.capabilities.headless == true' >/dev/null || { echo "::error::GET /api/v1/status through the web UI failed"; exit 1; }
-          docker stop --time 45 throne-ci
-          code=$(docker inspect -f '{{.State.ExitCode}}' throne-ci)
+          docker stop --time 45 thronic-ci
+          code=$(docker inspect -f '{{.State.ExitCode}}' thronic-ci)
           if [ "$code" != 0 ]; then
             echo "::error::the container exited with $code after docker stop, not 0"
             exit 1
           fi
-          if docker logs throne-ci 2>&1 | grep -nE 'HEADLESS-(DIALOG|WIDGET)|POLICY-UNBOUND'; then
-            echo "::error::headless Throne reached a GUI-only path"
+          if docker logs thronic-ci 2>&1 | grep -nE 'HEADLESS-(DIALOG|WIDGET)|POLICY-UNBOUND'; then
+            echo "::error::headless Thronic reached a GUI-only path"
             exit 1
           fi
       - name: Logging in to ghcr.io
@@ -980,7 +980,7 @@ jobs:
           tags: ${{ steps.context.outputs.tags }}
           push: true
   # ===================================================================================================== Headless end to end
-  # script/ci/e2e runs headless Throne the way users do, so no scratch VMs are needed. These jobs run only with the tests
+  # script/ci/e2e runs headless Thronic the way users do, so no scratch VMs are needed. These jobs run only with the tests
   # input and only report: publish does not wait for them. Tun and the kill switch run only in containers with their own network namespace, never on a
   # runner host, which they would cut off. A failed job uploads its logs as the artifact <job id>-logs.
   # A needs on a matrix job waits for every leg and skips the job when any leg failed; Actions cannot depend on one leg.
@@ -1000,7 +1000,7 @@ jobs:
       THRONECTL: ${{ github.workspace }}/throne-api/thronectl
       FIXTURES: ${{ github.workspace }}/script/ci/smoke_fixtures.py
       E2E_TMP: ${{ github.workspace }}/e2e-tmp
-      DEB: ${{ github.workspace }}/download-artifact/Throne-${{ github.event.inputs.tag }}-debian-amd64.deb
+      DEB: ${{ github.workspace }}/download-artifact/Thronic-${{ github.event.inputs.tag }}-debian-amd64.deb
     steps:
       - name: Checking the Throne-api ref is pushed
         run: |
@@ -1036,8 +1036,8 @@ jobs:
         if: failure()
         run: |
           mkdir -p e2e-logs
-          sudo journalctl -u throne --no-pager -o short-monotonic >e2e-logs/journal-throne.txt 2>&1 || true
-          sudo sh -c 'tail -n +1 /var/lib/throne/config/logs/*.log' >e2e-logs/var-lib-throne-logs.txt 2>&1 || true
+          sudo journalctl -u thronic --no-pager -o short-monotonic >e2e-logs/journal-thronic.txt 2>&1 || true
+          sudo sh -c 'tail -n +1 /var/lib/thronic/config/logs/*.log' >e2e-logs/var-lib-thronic-logs.txt 2>&1 || true
           # Root-owned files and live sockets would fail the upload: copy the regular files, without keys and binaries.
           if [ -d "$E2E_TMP" ]; then
             (cd "$E2E_TMP" && sudo find . -type f -size -16M ! -name '*.key' -print0 | sudo tar -cf - --null -T -) | tar -xf - -C e2e-logs || true
@@ -1060,11 +1060,11 @@ jobs:
       contents: read
     timeout-minutes: 75
     env:
-      THRONE_DIR: ${{ github.workspace }}/deployment/linux-amd64
+      THRONIC_DIR: ${{ github.workspace }}/deployment/linux-amd64
       THRONECTL: ${{ github.workspace }}/throne-api/thronectl
       FIXTURES: ${{ github.workspace }}/script/ci/smoke_fixtures.py
       E2E_TMP: ${{ github.workspace }}/e2e-tmp
-      E2E_IMAGE: throne-e2e:amd64
+      E2E_IMAGE: thronic-e2e:amd64
     steps:
       - name: Checking the Throne-api ref is pushed
         run: |
@@ -1075,7 +1075,7 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: Throne-${{ github.sha }}-linux-amd64
+          name: Thronic-${{ github.sha }}-linux-amd64
           path: download-artifact
       - name: Checking out Throne-api
         uses: actions/checkout@v7.0.1
@@ -1096,7 +1096,7 @@ jobs:
       - name: Unpacking the build
         run: tar xzf download-artifact/artifacts.tgz
       # The release image, built from this deployment as docker-image builds it from the packed zip (the dockerignore
-      # next to the Dockerfile leaves Throne.debug out), so the scenarios do not wait for pack. A failed build fails only
+      # next to the Dockerfile leaves Thronic.debug out), so the scenarios do not wait for pack. A failed build fails only
       # scenario 11, which then finds no $E2E_IMAGE; the other ten still run, and the job still fails.
       - name: Building the Docker image
         continue-on-error: true
@@ -1134,8 +1134,8 @@ jobs:
       THRONECTL: ${{ github.workspace }}/throne-api/thronectl
       FIXTURES: ${{ github.workspace }}/script/ci/smoke_fixtures.py
       E2E_TMP: ${{ github.workspace }}/e2e-tmp
-      SYSTEMQT_DEB: ${{ github.workspace }}/download-artifact/Throne-${{ github.event.inputs.tag }}-debian-arm64-system-qt.deb
-      BUNDLED_DEB: ${{ github.workspace }}/download-artifact/Throne-${{ github.event.inputs.tag }}-debian-arm64.deb
+      SYSTEMQT_DEB: ${{ github.workspace }}/download-artifact/Thronic-${{ github.event.inputs.tag }}-debian-arm64-system-qt.deb
+      BUNDLED_DEB: ${{ github.workspace }}/download-artifact/Thronic-${{ github.event.inputs.tag }}-debian-arm64.deb
     steps:
       - name: Checking the Throne-api ref is pushed
         run: |
@@ -1194,7 +1194,7 @@ jobs:
       contents: read
     timeout-minutes: 30
     env:
-      THRONE_APP: ${{ github.workspace }}/deployment/darwin-arm64/Throne.app
+      THRONIC_APP: ${{ github.workspace }}/deployment/darwin-arm64/Thronic.app
       THRONECTL: ${{ github.workspace }}/throne-api/thronectl
       FIXTURES: ${{ github.workspace }}/script/ci/smoke_fixtures.py
       E2E_TMP: ${{ github.workspace }}/e2e-tmp
@@ -1208,7 +1208,7 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: Throne-${{ github.sha }}-darwin-arm64
+          name: Thronic-${{ github.sha }}-darwin-arm64
           path: download-artifact
       - name: Checking out Throne-api
         uses: actions/checkout@v7.0.1
@@ -1228,14 +1228,14 @@ jobs:
         run: CGO_ENABLED=0 go build -trimpath -o "$THRONECTL" ./cmd/thronectl
       - name: Unpacking the build
         run: tar xzf download-artifact/artifacts.tgz
-      - name: Running Throne as a LaunchDaemon
+      - name: Running Thronic as a LaunchDaemon
         timeout-minutes: 20
         run: bash ./script/ci/e2e/macos_launchd.sh
       - name: Collecting the logs
         if: failure()
         run: |
           mkdir -p e2e-logs
-          sudo launchctl print system/moe.Throne.headless >e2e-logs/launchctl-print.txt 2>&1 || true
+          sudo launchctl print system/moe.Thronic.headless >e2e-logs/launchctl-print.txt 2>&1 || true
           # Root-owned files and live sockets would fail the upload: copy the regular files, without keys and binaries.
           if [ -d "$E2E_TMP" ]; then
             (cd "$E2E_TMP" && sudo find . -type f -size -16M ! -name '*.key' -print0 | sudo tar -cf - --null -T -) | tar -xf - -C e2e-logs || true
@@ -1261,7 +1261,7 @@ jobs:
       run:
         shell: bash
     env:
-      THRONE_DIR: ${{ github.workspace }}\deployment\windows-amd64
+      THRONIC_DIR: ${{ github.workspace }}\deployment\windows-amd64
       THRONECTL: ${{ github.workspace }}\throne-api\thronectl.exe
       FIXTURES: ${{ github.workspace }}\script\ci\smoke_fixtures.py
       E2E_TMP: ${{ github.workspace }}\e2e-tmp
@@ -1275,7 +1275,7 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v8.0.2
         with:
-          name: Throne-${{ github.sha }}-windows-amd64
+          name: Thronic-${{ github.sha }}-windows-amd64
           path: download-artifact
       - name: Checking out Throne-api
         uses: actions/checkout@v7.0.1
@@ -1295,22 +1295,22 @@ jobs:
         run: CGO_ENABLED=0 go build -trimpath -o "$THRONECTL" ./cmd/thronectl
       - name: Unpacking the build
         run: tar xzf download-artifact/artifacts.tgz
-      - name: Running Throne as a Windows service
+      - name: Running Thronic as a Windows service
         timeout-minutes: 20
         shell: pwsh
         run: >-
-          pwsh -NoProfile -File ./script/ci/e2e/windows_service.ps1 -ThroneDir $env:THRONE_DIR -Thronectl $env:THRONECTL
+          pwsh -NoProfile -File ./script/ci/e2e/windows_service.ps1 -ThronicDir $env:THRONIC_DIR -Thronectl $env:THRONECTL
           -Fixtures $env:FIXTURES -RepoRoot $env:GITHUB_WORKSPACE -WorkDir $env:E2E_TMP
       - name: Collecting the logs
         if: failure()
         shell: pwsh
         run: |
           $logs = (New-Item -ItemType Directory -Force e2e-logs).FullName
-          sc.exe qc Throne 2>&1 | Out-File (Join-Path $logs sc-qc.txt)
-          sc.exe query Throne 2>&1 | Out-File (Join-Path $logs sc-query.txt)
+          sc.exe qc Thronic 2>&1 | Out-File (Join-Path $logs sc-qc.txt)
+          sc.exe query Thronic 2>&1 | Out-File (Join-Path $logs sc-query.txt)
           Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Service Control Manager' } -MaxEvents 300 -ErrorAction SilentlyContinue |
-            Where-Object Message -match 'Throne' | Format-List TimeCreated, Id, Message | Out-File (Join-Path $logs scm-events.txt)
-          $sources = @(@{ Dir = 'C:\ProgramData\Throne\config\logs'; To = 'programdata-logs' }, @{ Dir = $env:E2E_TMP; To = 'e2e-tmp' })
+            Where-Object Message -match 'Thronic' | Format-List TimeCreated, Id, Message | Out-File (Join-Path $logs scm-events.txt)
+          $sources = @(@{ Dir = 'C:\ProgramData\Thronic\config\logs'; To = 'programdata-logs' }, @{ Dir = $env:E2E_TMP; To = 'e2e-tmp' })
           foreach ($s in $sources) {
             if (-not (Test-Path -LiteralPath $s.Dir)) { continue }
             Get-ChildItem -LiteralPath $s.Dir -Recurse -File -ErrorAction SilentlyContinue |
@@ -1398,7 +1398,7 @@ jobs:
       - name: Publish to AUR
         uses: KSXGitHub/github-actions-deploy-aur@084b0d9b15415bf9cdb65d44dad1efe37a354050 # v4.2.0
         with:
-          pkgname: throne
+          pkgname: thronic
           asset_dir: dist/aur
           updpkgsums: true
           commit_username: throneproj-bot
@@ -1437,14 +1437,14 @@ jobs:
             echo "::error::Cannot publish '$VERSION' to Homebrew: not a valid cask version."
             exit 1
           fi
-          ARM64="deployment/Throne-${VERSION}-macos-arm64.zip"
-          AMD64="deployment/Throne-${VERSION}-macos-amd64.zip"
+          ARM64="deployment/Thronic-${VERSION}-macos-arm64.zip"
+          AMD64="deployment/Thronic-${VERSION}-macos-amd64.zip"
           test -f "$ARM64" && test -f "$AMD64"
           mkdir -p tap/Casks
           sed -e "s/@VERSION@/${VERSION}/" \
             -e "s/@SHA256_ARM64@/$(sha256sum "$ARM64" | cut -d' ' -f1)/" \
             -e "s/@SHA256_AMD64@/$(sha256sum "$AMD64" | cut -d' ' -f1)/" \
-            dist/homebrew/throne.rb > tap/Casks/throne.rb
+            dist/homebrew/thronic.rb > tap/Casks/thronic.rb
       - name: Push cask
         working-directory: tap
         env:
@@ -1453,16 +1453,16 @@ jobs:
           set -euo pipefail
           git config user.name throneproj-bot
           git config user.email throneproj-bot@users.noreply.github.com
-          git add Casks/throne.rb
+          git add Casks/thronic.rb
           if git diff --cached --quiet; then
             echo "Cask already at $VERSION"
             exit 0
           fi
-          git commit -m "throne $VERSION"
+          git commit -m "thronic $VERSION"
           git push
   # Publishes the RPM and APT repositories to this repository's GitHub Pages,
-  # served at https://throneproj.github.io/Throne/rpm/ and
-  # https://throneproj.github.io/Throne/apt/.
+  # served at https://throneproj.github.io/Thronic/rpm/ and
+  # https://throneproj.github.io/Thronic/apt/.
   publish-repos:
     name: Publish RPM and APT Repositories
     runs-on: ubuntu-latest
@@ -1496,14 +1496,14 @@ jobs:
           printf '%s\n' "$REPO_SIGNING_KEY" | gpg --batch --import
           gpg --batch --list-secret-keys "$SIGNING_FPR" > /dev/null
           mkdir -p repo
-          gpg --batch --armor --export "$SIGNING_FPR" > repo/throne.asc
+          gpg --batch --armor --export "$SIGNING_FPR" > repo/thronic.asc
       - name: Build RPM repository
         env:
           VERSION: ${{ github.event.inputs.tag }}
         run: |
           set -euo pipefail
-          AMD64="deployment/Throne-${VERSION}-fedora-amd64-system-qt.rpm"
-          ARM64="deployment/Throne-${VERSION}-fedora-arm64-system-qt.rpm"
+          AMD64="deployment/Thronic-${VERSION}-fedora-amd64-system-qt.rpm"
+          ARM64="deployment/Thronic-${VERSION}-fedora-arm64-system-qt.rpm"
           test -f "$AMD64" && test -f "$ARM64"
           mkdir -p repo/rpm
           cp "$AMD64" "$ARM64" repo/rpm/
@@ -1511,24 +1511,24 @@ jobs:
           rpmsign --addsign --define "_gpg_name $SIGNING_FPR" repo/rpm/*.rpm
           createrepo_c repo/rpm
           gpg --batch --yes --local-user "$SIGNING_FPR" --armor --detach-sign repo/rpm/repodata/repomd.xml
-          printf '%s\n' '[throne]' 'name=Throne RPM repository' \
-            'baseurl=https://throneproj.github.io/Throne/rpm' \
+          printf '%s\n' '[thronic]' 'name=Thronic RPM repository' \
+            'baseurl=https://throneproj.github.io/Thronic/rpm' \
             'enabled=1' 'autorefresh=1' 'gpgcheck=1' 'repo_gpgcheck=1' \
-            'gpgkey=https://throneproj.github.io/Throne/throne.asc' > repo/rpm/throne.repo
+            'gpgkey=https://throneproj.github.io/Thronic/thronic.asc' > repo/rpm/thronic.repo
       - name: Build APT repository
         env:
           VERSION: ${{ github.event.inputs.tag }}
         run: |
           set -euo pipefail
-          AMD64="deployment/Throne-${VERSION}-debian-amd64-system-qt.deb"
-          ARM64="deployment/Throne-${VERSION}-debian-arm64-system-qt.deb"
+          AMD64="deployment/Thronic-${VERSION}-debian-amd64-system-qt.deb"
+          ARM64="deployment/Thronic-${VERSION}-debian-arm64-system-qt.deb"
           test -f "$AMD64" && test -f "$ARM64"
           mkdir -p repo/apt/pool/main \
             repo/apt/dists/stable/main/binary-amd64 \
             repo/apt/dists/stable/main/binary-arm64
           # dpkg-scanpackages --arch only picks up files named *_<arch>.deb.
-          cp "$AMD64" "repo/apt/pool/main/throne_${VERSION}_amd64.deb"
-          cp "$ARM64" "repo/apt/pool/main/throne_${VERSION}_arm64.deb"
+          cp "$AMD64" "repo/apt/pool/main/thronic_${VERSION}_amd64.deb"
+          cp "$ARM64" "repo/apt/pool/main/thronic_${VERSION}_arm64.deb"
           cd repo/apt
           for arch in amd64 arm64; do
             dpkg-scanpackages --arch "$arch" pool /dev/null > "dists/stable/main/binary-${arch}/Packages"
@@ -1536,23 +1536,23 @@ jobs:
           done
           # Staged outside dists/stable, which apt-ftparchive scans, so Release does not list itself.
           apt-ftparchive \
-            -o APT::FTPArchive::Release::Origin=throne \
-            -o APT::FTPArchive::Release::Label=Throne \
+            -o APT::FTPArchive::Release::Origin=thronic \
+            -o APT::FTPArchive::Release::Label=Thronic \
             -o APT::FTPArchive::Release::Suite=stable \
             -o APT::FTPArchive::Release::Codename=stable \
             -o 'APT::FTPArchive::Release::Architectures=amd64 arm64' \
             -o APT::FTPArchive::Release::Components=main \
-            -o 'APT::FTPArchive::Release::Description=Throne APT repository' \
+            -o 'APT::FTPArchive::Release::Description=Thronic APT repository' \
             release dists/stable > "$RUNNER_TEMP/Release"
           mv "$RUNNER_TEMP/Release" dists/stable/Release
           gpg --batch --yes --local-user "$SIGNING_FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
           gpg --batch --yes --local-user "$SIGNING_FPR" --armor --detach-sign -o dists/stable/Release.gpg dists/stable/Release
-          printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/throne.asc] https://throneproj.github.io/Throne/apt stable main' > throne.list
+          printf '%s\n' 'deb [signed-by=/etc/apt/keyrings/thronic.asc] https://throneproj.github.io/Thronic/apt stable main' > thronic.list
           # deb822 multi-line field: every line indented, blank lines written as " .".
           { printf '%s\n' 'Types: deb' \
-              'URIs: https://throneproj.github.io/Throne/apt' \
+              'URIs: https://throneproj.github.io/Thronic/apt' \
               'Suites: stable' 'Components: main' 'Signed-By:'
-            sed 's/^$/./; s/^/ /' ../throne.asc; } > throne.sources
+            sed 's/^$/./; s/^/ /' ../thronic.asc; } > thronic.sources
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
         with:

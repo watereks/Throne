@@ -48,7 +48,7 @@
 #include <libproc.h>
 #endif
 
-#define LOCAL_SERVER_PREFIX "throne-"
+#define LOCAL_SERVER_PREFIX "thronic-"
 
 namespace Engine::Bootstrap {
     namespace {
@@ -57,7 +57,7 @@ namespace Engine::Bootstrap {
         // QFileInfo::isWritable reports the read-only attribute, not what a UAC-filtered token can actually do.
         bool DirIsWritable(const QDir &dir) {
             if (!dir.exists() && !QDir().mkpath(dir.absolutePath())) return false;
-            QFile probe(dir.absoluteFilePath(".throne-write-test"));
+            QFile probe(dir.absoluteFilePath(".thronic-write-test"));
             if (!probe.open(QIODevice::WriteOnly)) return false;
             probe.close();
             probe.remove();
@@ -66,7 +66,7 @@ namespace Engine::Bootstrap {
 
         bool ConfigDirIsUsable(const QDir &configDir) {
             if (!DirIsWritable(configDir)) return false;
-            const QString db = configDir.absoluteFilePath("throne.db");
+            const QString db = configDir.absoluteFilePath("thronic.db");
             if (!QFile::exists(db)) return true;
             QFile file(db);
             return file.open(QIODevice::ReadWrite);
@@ -97,7 +97,7 @@ namespace Engine::Bootstrap {
 
             const QString userConfig = userWd.absoluteFilePath("config");
             QDir().mkpath(userConfig);
-            if (!QFile::exists(userConfig + "/throne.db") && QFile::exists(installConfig + "/throne.db")) {
+            if (!QFile::exists(userConfig + "/thronic.db") && QFile::exists(installConfig + "/thronic.db")) {
                 CopyDirContents(installConfig, userConfig);
                 LOG_WARN(QString("copied existing config from %1").arg(installConfig));
             }
@@ -127,7 +127,7 @@ namespace Engine::Bootstrap {
             struct stat st{};
             if (::lstat(QFile::encodeName(path).constData(), &st) != 0) return false;
             if (S_ISSOCK(st.st_mode) && st.st_uid == ::geteuid()) return true;
-            LOG_WARN(QString("%1 is not a socket of this user, so it is not taken for an older Throne").arg(path));
+            LOG_WARN(QString("%1 is not a socket of this user, so it is not taken for an older Thronic").arg(path));
             return false;
 #else
             Q_UNUSED(serverName)
@@ -196,12 +196,12 @@ namespace Engine::Bootstrap {
         }
         if (dumpConfigs) launch.mode = Mode::DumpConfigs;
         else if (client) launch.mode = Mode::HeadlessClient;
-        else if (headless || bootstrapEnvTruthy("THRONE_HEADLESS")) launch.mode = Mode::Headless;
+        else if (headless || bootstrapEnvTruthy("THRONIC_HEADLESS")) launch.mode = Mode::Headless;
         return launch;
     }
 
     void SetSoftwareNames() {
-        software_name = "Throne";
+        software_name = "Thronic";
         software_core_name = "sing-box";
     }
 
@@ -218,7 +218,7 @@ namespace Engine::Bootstrap {
 #ifdef NKR_CPP_USE_APPDATA
         res.useAppdata = true;
 #endif
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName("Thronic");
         if (res.useAppdata) {
             if (!res.appdataDir.isEmpty()) {
                 res.wd.setPath(relativeBase.absoluteFilePath(res.appdataDir));
@@ -340,7 +340,7 @@ namespace Engine::Bootstrap {
             }
             QThread::msleep(100);
         }
-        // A Throne older than the lock only answers on its socket; a restarted one would only find its exiting parent there.
+        // A Thronic older than the lock only answers on its socket; a restarted one would only find its exiting parent there.
         if (relaunchParent.gone() && (handOff || bootstrapLegacySocketIsOurs(serverName)) && InstanceServer::HandOff(serverName, payload)) {
             return {ClaimOutcome::HandedOff};
         }
@@ -379,7 +379,7 @@ namespace Engine::Bootstrap {
 
         appStartEpoch = QDateTime::currentSecsSinceEpoch();
 
-        Configs::initDB(QString(QDir::currentPath() + QDir::separator() + "throne.db").toStdString());
+        Configs::initDB(QString(QDir::currentPath() + QDir::separator() + "thronic.db").toStdString());
         bootstrapRemoveTorPsiphonLeftovers();
 
         Logging::SetLevel(Logging::LevelFromString(Configs::dataManager->settingsRepo->log_file_level));

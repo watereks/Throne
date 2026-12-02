@@ -135,7 +135,7 @@ void MainWindow::importFromFiles(const QStringList &paths)
         const auto &text = payload.text;
         if (text.startsWith("http://") || text.startsWith("https://")) {
             import_text(text);
-        } else if (text.startsWith("throne://") && !text.contains('\n')) {
+        } else if (text.startsWith("thronic://") && !text.contains('\n')) {
             import_or_handle_deeplink(text);
         } else {
             batch << payload;
@@ -150,7 +150,7 @@ void MainWindow::importFromFiles(const QStringList &paths)
 
 void MainWindow::handle_deeplink_impl(const QString &url) {
     const QUrl u(url);
-    // QUrl lowercases the host, so "throne://AddSub/" arrives with host "addsub".
+    // QUrl lowercases the host, so "thronic://AddSub/" arrives with host "addsub".
     const QString cmd = u.host();
 
     if (cmd.compare("add", Qt::CaseInsensitive) == 0) {
@@ -303,7 +303,7 @@ void MainWindow::handle_addsub(const QString &url, const QString &name) {
 }
 
 void MainWindow::import_or_handle_deeplink(const QString &text) {
-    if (const QString trimmed = text.trimmed(); trimmed.startsWith("throne://")) {
+    if (const QString trimmed = text.trimmed(); trimmed.startsWith("thronic://")) {
         handle_deeplink_impl(trimmed);
         return;
     }

@@ -1,7 +1,7 @@
 package mobile
 
 import (
-	"ThroneCore/internal/rulesets"
+	"ThronicCore/internal/rulesets"
 )
 
 type RuleSetUpdateResult struct {

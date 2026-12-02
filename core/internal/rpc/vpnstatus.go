@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"ThroneCore/gen"
-	"ThroneCore/internal/boxmain"
-	"ThroneCore/internal/vpnauth"
+	"ThronicCore/gen"
+	"ThronicCore/internal/boxmain"
+	"ThronicCore/internal/vpnauth"
 )
 
 func vpnChallengeToProto(challenge *vpnauth.Challenge) *gen.VPNChallenge {

@@ -13,7 +13,7 @@
 #endif
 
 namespace {
-    constexpr wchar_t kHotkeyWindowClass[] = L"ThroneGlobalHotkeys";
+    constexpr wchar_t kHotkeyWindowClass[] = L"ThronicGlobalHotkeys";
 
     UINT hotkeyModifiers(Qt::KeyboardModifiers modifiers) {
         UINT result = MOD_NOREPEAT;

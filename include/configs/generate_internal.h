@@ -47,8 +47,8 @@ namespace Configs {
             constexpr auto tunIn = "tun-in";
             constexpr auto xrayFullConfigIn = XrayFullConfigBridgeTag;
 
-            constexpr auto adblockRuleSet = "throne-adblocksingbox";
-            constexpr auto privateRangesRuleSet = "throne-private-ranges";
+            constexpr auto adblockRuleSet = "thronic-adblocksingbox";
+            constexpr auto privateRangesRuleSet = "thronic-private-ranges";
 
             constexpr auto mainChainPrefix = "config";
             constexpr auto routeChainPrefix = "route";

@@ -1,19 +1,19 @@
 [Unit]
-Description=Throne web UI (thronectl web)
+Description=Thronic web UI (thronectl web)
 Documentation=https://throneproj.github.io/headless/web/
 Wants=network-online.target
-After=throne.service network-online.target
+After=thronic.service network-online.target
 StartLimitIntervalSec=0
 
 [Service]
 Type=exec
 ExecStart=/usr/bin/thronectl web
-EnvironmentFile=-/etc/throne/web.env
+EnvironmentFile=-/etc/thronic/web.env
 DynamicUser=yes
-# /var/lib/throne is root-only. Until Throne's first start creates the key, the start fails and Restart= retries.
-LoadCredential=api.key:/var/lib/throne/config/api.key
-# Password hash and TLS certificate; with DynamicUser it lives in /var/lib/private/throne-web.
-StateDirectory=throne-web
+# /var/lib/thronic is root-only. Until Thronic's first start creates the key, the start fails and Restart= retries.
+LoadCredential=api.key:/var/lib/thronic/config/api.key
+# Password hash and TLS certificate; with DynamicUser it lives in /var/lib/private/thronic-web.
+StateDirectory=thronic-web
 StateDirectoryMode=0700
 UMask=0077
 Restart=on-failure

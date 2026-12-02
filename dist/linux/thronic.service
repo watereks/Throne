@@ -1,5 +1,5 @@
 [Unit]
-Description=Throne proxy manager (headless)
+Description=Thronic proxy manager (headless)
 Documentation=https://throneproj.github.io/headless/
 Wants=network-online.target
 After=network-online.target time-sync.target
@@ -8,10 +8,10 @@ StartLimitIntervalSec=0
 [Service]
 Type=notify
 NotifyAccess=main
-ExecStart=/opt/Throne/Throne --headless --data-dir=%S/throne
-EnvironmentFile=-/etc/throne/throne.env
-Environment=HOME=%S/throne
-StateDirectory=throne
+ExecStart=/opt/Thronic/Thronic --headless --data-dir=%S/thronic
+EnvironmentFile=-/etc/thronic/thronic.env
+Environment=HOME=%S/thronic
+StateDirectory=thronic
 StateDirectoryMode=0700
 UMask=0077
 Restart=on-failure

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Thronic headless as a LaunchDaemon (root). Install:
+    sudo mkdir -p /Library/Logs/Thronic
+    sudo install -m 644 -o root -g wheel moe.Thronic.headless.plist /Library/LaunchDaemons/
+    sudo xattr -dr com.apple.quarantine /Applications/Thronic.app    (unsigned builds only)
+    sudo launchctl bootstrap system /Library/LaunchDaemons/moe.Thronic.headless.plist
+  Stop it with: sudo launchctl bootout system/moe.Thronic.headless
+  launchd cannot exempt exit codes, so a configuration error (3, 64, 78) is retried every ThrottleInterval seconds.
+-->
+<plist version="1.0"><dict>
+  <key>Label</key><string>moe.Thronic.headless</string>
+  <key>ProgramArguments</key><array>
+    <string>/Applications/Thronic.app/Contents/MacOS/Thronic</string>
+    <string>--headless</string>
+    <string>--data-dir=/Library/Application Support/Thronic</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>THRONIC_RESTART_MODE</key><string>exit</string>
+    <key>HOME</key><string>/var/root</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ExitTimeOut</key><integer>45</integer>
+  <key>Umask</key><integer>63</integer>
+  <key>StandardOutPath</key><string>/Library/Logs/Thronic/thronic.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/Thronic/thronic.log</string>
+</dict></plist>

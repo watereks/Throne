@@ -4,8 +4,8 @@ package testenv
 import (
 	"context"
 
-	"ThroneCore/internal/probe"
-	"ThroneCore/internal/xray"
+	"ThronicCore/internal/probe"
+	"ThronicCore/internal/xray"
 )
 
 type Env[B probe.Box] struct {

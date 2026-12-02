@@ -46,8 +46,8 @@
         <file>icon/lucide/wrench@2x.png</file>
         <file>icon/lucide/wrench@3x.png</file>
     </qresource>
-    <qresource prefix="/Throne">
-        <file alias="Throne.png">public/Throne.png</file>
+    <qresource prefix="/Thronic">
+        <file alias="Thronic.png">public/Thronic.png</file>
         <file alias="Off.png">public/Off.png</file>
         <file alias="Connecting.png">public/Connecting.png</file>
         <file alias="Proxy.png">public/Proxy.png</file>

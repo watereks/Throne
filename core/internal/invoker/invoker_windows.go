@@ -6,8 +6,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"ThroneCore/internal/elevation"
-	"ThroneCore/internal/process"
+	"ThronicCore/internal/elevation"
+	"ThronicCore/internal/process"
 
 	"golang.org/x/sys/windows"
 )

@@ -13,7 +13,7 @@ import (
 
 	"github.com/sagernet/sing-box/adapter"
 
-	"ThroneCore/internal/servicecheck"
+	"ThronicCore/internal/servicecheck"
 )
 
 type IPInfo struct {

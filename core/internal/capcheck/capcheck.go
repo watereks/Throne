@@ -1,4 +1,4 @@
-// Package capcheck reports what the core's own privileges allow: a setuid or file-caps core differs from Throne itself.
+// Package capcheck reports what the core's own privileges allow: a setuid or file-caps core differs from Thronic itself.
 package capcheck
 
 import (
@@ -15,7 +15,7 @@ type Result struct {
 	Detail              string `json:"detail"`
 }
 
-// Check is the line ThroneCore --check prints.
+// Check is the line ThronicCore --check prints.
 type Check struct {
 	Result
 	Euid          int    `json:"euid"`
