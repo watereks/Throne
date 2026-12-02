@@ -71,7 +71,8 @@ void MainWindow::applyTopBarMetrics() {
         uniformButtonWidth = qMax(uniformButtonWidth, b->sizeHint().width());
     }
 
-    // CJK glyphs and long RU labels fill QToolButton's one-space slack and run into the chevron (#1665, #1829).
+    // The glass bar lays the label beside the icon and reserves the chevron's slot in padding-right (see mainwindow.ui),
+    // so this is only extra breathing room for CJK glyphs and long RU labels (#1665, #1829).
     if (usesTightLabels()) {
         uniformButtonWidth += 2 * fontMetrics().horizontalAdvance(' ');
     }

@@ -2213,3 +2213,358 @@ PlotWidget {
   /* Fix cut labels in plots #134 */
   padding: 0px;
 }
+
+/* ===========================================================================
+   Liquid Glass -------------------------------------------------------------
+   Appended override layer (dark theme). Qt QSS has no backdrop blur or
+   box-shadow, so glass is faked with: deep layered gradients, low-alpha white
+   1px borders, a brighter top edge, and accent glow on hover/focus/checked.
+   Palette: ink #0B1119/#111A25, accent #5AB0FF, glass = rgba(255,255,255,a).
+   Keep this block last so it wins ties against the QDarkStyle rules above.
+--------------------------------------------------------------------------- */
+
+/* Surfaces ---------------------------------------------------------------- */
+QMainWindow, QDialog {
+  background-color: #0F1620;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0.6, y2: 1,
+      stop: 0 #172536, stop: 0.55 #101924, stop: 1 #0B1119);
+}
+
+QMainWindow > QWidget#centralwidget {
+  background: transparent;
+}
+
+QToolTip {
+  background-color: #1B2B3E;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 #26394F, stop: 1 #182636);
+  color: #EAF2FB;
+  border: 1px solid rgba(255, 255, 255, 46);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+
+/* Top bar: glass pill toolbar --------------------------------------------- */
+#topBarGlass, #modesGlass {
+  background-color: #1A2735;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 30), stop: 0.5 rgba(255, 255, 255, 12), stop: 1 rgba(255, 255, 255, 18));
+  border: 1px solid rgba(255, 255, 255, 36);
+  border-top: 1px solid rgba(255, 255, 255, 70);
+  border-radius: 14px;
+}
+
+#modesGlass {
+  border-radius: 12px;
+}
+
+#topBarGlass QToolButton {
+  background: transparent;
+  color: #DCE6F0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+#topBarGlass QToolButton:hover {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 40), stop: 1 rgba(255, 255, 255, 16));
+  border: 1px solid rgba(255, 255, 255, 56);
+  color: #FFFFFF;
+}
+
+#topBarGlass QToolButton:pressed, #topBarGlass QToolButton:checked, #topBarGlass QToolButton:open {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(90, 176, 255, 120), stop: 1 rgba(52, 103, 146, 120));
+  border: 1px solid rgba(130, 200, 255, 150);
+  color: #FFFFFF;
+}
+
+#topBarGlass QToolButton::menu-indicator {
+  image: url(":/qss_icons/dark/rc/arrow_down.png");
+  width: 8px;
+  height: 8px;
+}
+
+#modesGlass QCheckBox {
+  background: transparent;
+  color: #DCE6F0;
+  spacing: 8px;
+  border-radius: 6px;
+}
+
+#modesGlass QCheckBox:hover {
+  color: #FFFFFF;
+}
+
+#data_view, QTextBrowser#data_view {
+  background: transparent;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+QPushButton {
+  background-color: #263446;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 38), stop: 1 rgba(255, 255, 255, 14));
+  border: 1px solid rgba(255, 255, 255, 40);
+  border-top: 1px solid rgba(255, 255, 255, 70);
+  border-radius: 10px;
+  padding: 5px 14px;
+  color: #E6EEF7;
+}
+
+QPushButton:hover {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 56), stop: 1 rgba(255, 255, 255, 24));
+  border: 1px solid rgba(130, 200, 255, 140);
+  border-top: 1px solid rgba(190, 225, 255, 170);
+  color: #FFFFFF;
+}
+
+QPushButton:pressed {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 10), stop: 1 rgba(255, 255, 255, 30));
+  border: 1px solid rgba(130, 200, 255, 120);
+}
+
+QPushButton:focus {
+  border: 1px solid rgba(130, 200, 255, 190);
+}
+
+QPushButton:checked, QPushButton:default {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(110, 190, 255, 170), stop: 1 rgba(40, 110, 190, 170));
+  border: 1px solid rgba(160, 215, 255, 180);
+  color: #FFFFFF;
+}
+
+QPushButton:disabled {
+  background: rgba(255, 255, 255, 10);
+  border: 1px solid rgba(255, 255, 255, 18);
+  color: #6F8294;
+}
+
+QToolButton {
+  border-radius: 8px;
+}
+
+QToolButton:hover {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 44), stop: 1 rgba(255, 255, 255, 18));
+  border: 1px solid rgba(255, 255, 255, 50);
+}
+
+QToolButton:checked, QToolButton:pressed {
+  background: rgba(90, 176, 255, 110);
+  border: 1px solid rgba(130, 200, 255, 140);
+}
+
+/* Inputs ------------------------------------------------------------------ */
+QLineEdit, QAbstractSpinBox, QComboBox, QDateEdit, QDateTimeEdit {
+  background-color: #121C28;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(0, 0, 0, 70), stop: 1 rgba(255, 255, 255, 10));
+  border: 1px solid rgba(255, 255, 255, 34);
+  border-radius: 9px;
+  selection-background-color: rgba(90, 176, 255, 140);
+}
+
+QLineEdit, QAbstractSpinBox {
+  padding: 3px 8px;
+}
+
+QLineEdit:hover, QAbstractSpinBox:hover, QComboBox:hover, QDateEdit:hover, QDateTimeEdit:hover {
+  border: 1px solid rgba(130, 200, 255, 110);
+}
+
+QLineEdit:focus, QAbstractSpinBox:focus, QComboBox:focus, QComboBox:on, QDateEdit:focus, QDateTimeEdit:focus {
+  border: 1px solid rgba(130, 200, 255, 220);
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(30, 70, 110, 120), stop: 1 rgba(90, 176, 255, 30));
+}
+
+QLineEdit:disabled, QAbstractSpinBox:disabled, QComboBox:disabled {
+  background: rgba(255, 255, 255, 8);
+  border: 1px solid rgba(255, 255, 255, 16);
+}
+
+QComboBox QAbstractItemView {
+  background-color: #17222F;
+  border: 1px solid rgba(255, 255, 255, 46);
+  border-radius: 10px;
+  padding: 4px;
+  selection-background-color: rgba(90, 176, 255, 120);
+  outline: none;
+}
+
+/* Menus & popups ---------------------------------------------------------- */
+QMenu {
+  background-color: #17222F;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 #223245, stop: 1 #151F2B);
+  border: 1px solid rgba(255, 255, 255, 50);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+QMenu::item {
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 24px 5px 28px;
+  margin: 1px 2px;
+}
+
+QMenu::item:selected {
+  background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+      stop: 0 rgba(90, 176, 255, 130), stop: 1 rgba(90, 176, 255, 60));
+  border: 1px solid rgba(150, 210, 255, 110);
+  color: #FFFFFF;
+}
+
+QMenu::item:disabled {
+  color: #6F8294;
+}
+
+QMenu::separator {
+  height: 1px;
+  margin: 5px 10px;
+  background: rgba(255, 255, 255, 30);
+}
+
+QMenuBar {
+  background: transparent;
+}
+
+QMenuBar::item {
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: transparent;
+}
+
+QMenuBar::item:selected, QMenuBar::item:pressed {
+  background: rgba(255, 255, 255, 36);
+}
+
+/* Tabs: pills ------------------------------------------------------------- */
+QTabWidget::pane {
+  background-color: #121B26;
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 14), stop: 1 rgba(255, 255, 255, 5));
+  border: 1px solid rgba(255, 255, 255, 30);
+  border-top: 1px solid rgba(255, 255, 255, 52);
+  border-radius: 14px;
+  margin-top: 3px;
+}
+
+QTabBar::tab:top, QTabBar::tab:bottom {
+  background: transparent;
+  color: #A9BACB;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 4px 14px;
+  margin: 2px 2px;
+}
+
+QTabBar::tab:top:!selected:hover, QTabBar::tab:bottom:!selected:hover {
+  background: rgba(255, 255, 255, 26);
+  border: 1px solid rgba(255, 255, 255, 40);
+  color: #FFFFFF;
+}
+
+QTabBar::tab:top:selected, QTabBar::tab:bottom:selected {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(110, 190, 255, 120), stop: 1 rgba(52, 103, 146, 120));
+  border: 1px solid rgba(150, 210, 255, 150);
+  color: #FFFFFF;
+}
+
+/* Views ------------------------------------------------------------------- */
+QAbstractItemView, QTextEdit, QPlainTextEdit, QTextBrowser {
+  selection-background-color: rgba(90, 176, 255, 110);
+  selection-color: #FFFFFF;
+}
+
+QTextEdit, QPlainTextEdit {
+  border: 1px solid rgba(255, 255, 255, 30);
+  border-radius: 10px;
+}
+
+QHeaderView {
+  background: transparent;
+}
+
+QHeaderView::section {
+  background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+      stop: 0 rgba(255, 255, 255, 34), stop: 1 rgba(255, 255, 255, 14));
+  color: #C9D6E3;
+  border: 0px;
+  border-right: 1px solid rgba(255, 255, 255, 22);
+  border-bottom: 1px solid rgba(255, 255, 255, 30);
+  padding: 4px 6px;
+}
+
+QHeaderView::section:hover {
+  background: rgba(255, 255, 255, 44);
+  color: #FFFFFF;
+}
+
+QTableView, QTreeView, QListView {
+  gridline-color: rgba(255, 255, 255, 14);
+  alternate-background-color: rgba(255, 255, 255, 8);
+}
+
+QGroupBox {
+  border: 1px solid rgba(255, 255, 255, 34);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 8);
+}
+
+/* Scrollbars: slim glass pills -------------------------------------------- */
+QScrollBar:vertical, QScrollBar:horizontal {
+  background: rgba(255, 255, 255, 8);
+  border: 1px solid rgba(255, 255, 255, 14);
+  border-radius: 7px;
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+      stop: 0 rgba(255, 255, 255, 90), stop: 1 rgba(255, 255, 255, 50));
+  border: 1px solid rgba(255, 255, 255, 60);
+  border-radius: 6px;
+}
+
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+  background: rgba(90, 176, 255, 170);
+  border: 1px solid rgba(160, 215, 255, 190);
+}
+
+QScrollBar::handle:vertical:pressed, QScrollBar::handle:horizontal:pressed {
+  background: rgba(90, 176, 255, 220);
+}
+
+/* Progress / sliders ------------------------------------------------------ */
+QProgressBar {
+  background: rgba(255, 255, 255, 12);
+  border: 1px solid rgba(255, 255, 255, 36);
+  border-radius: 8px;
+  text-align: center;
+  color: #EAF2FB;
+}
+
+QProgressBar::chunk {
+  background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #3C8FE0, stop: 1 #7CC8FF);
+  border-radius: 7px;
+}
+
+/* Checkboxes / radios: glow on hover (indicator artwork stays) ------------ */
+QCheckBox:hover, QRadioButton:hover {
+  color: #FFFFFF;
+}
+
+QSplitter::handle {
+  background: transparent;
+}
+
+QStatusBar {
+  background: transparent;
+}
+/* End Liquid Glass ======================================================== */
